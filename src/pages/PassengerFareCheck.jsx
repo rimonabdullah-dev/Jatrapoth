@@ -16,53 +16,44 @@ export default function PassengerFareCheck() {
   const [from, setFrom] = useState(fromParam);
   const [to, setTo] = useState(toParam);
   const [fare, setFare] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(fromParam && toParam && fromParam !== toParam));
   const [resultVisible, setResultVisible] = useState(false);
-  const [sameStop, setSameStop] = useState(false);
 
   useEffect(() => {
     getFareStops().then((result) => setStops(result ?? []));
   }, []);
 
-  // When arriving from Home with valid from & to, show fare immediately.
   useEffect(() => {
-    if (fromParam && toParam) {
-      if (fromParam === toParam) {
-        setSameStop(true);
-        return;
-      }
-      setLoading(true);
+    if (fromParam && toParam && fromParam !== toParam) {
       calculateFare(fromParam, toParam).then((result) => {
         setFare(result);
         setLoading(false);
         setResultVisible(true);
       });
     }
-  }, []);
+  }, [fromParam, toParam]);
+
+  const sameStop = Boolean(from && to && from === to);
 
   const handleFromChange = (e) => {
     setFrom(e.target.value);
     setResultVisible(false);
     setFare(null);
-    setSameStop(false);
   };
 
   const handleToChange = (e) => {
     setTo(e.target.value);
     setResultVisible(false);
     setFare(null);
-    setSameStop(false);
   };
 
   const handleShowFare = () => {
     if (!from || !to) return;
     if (from === to) {
-      setSameStop(true);
       setFare(null);
       setResultVisible(false);
       return;
     }
-    setSameStop(false);
     setLoading(true);
     setResultVisible(false);
     calculateFare(from, to).then((result) => {
@@ -119,7 +110,7 @@ export default function PassengerFareCheck() {
               </div>
               <div className="fare-detail">
                 <span className="fare-detail-label">Per km</span>
-                <span className="fare-detail-value">{fare.perKm}</span>
+                <span className="fare-detail-value">৳ {fare.perKm}</span>
               </div>
               <div className="fare-detail">
                 <span className="fare-detail-label">Minimum</span>

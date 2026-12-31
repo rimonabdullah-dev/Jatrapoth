@@ -23,7 +23,16 @@
 }
 
 @media (max-width: 768px) {
+  .owner-layout {
+    flex-direction: column;
+  }
+
   .owner-mobile-nav {
     display: block;
+    width: 100%;
+  }
+
+  .owner-main {
+    width: 100%;
   }
 }

@@ -23,7 +23,16 @@
 }
 
 @media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
   .admin-mobile-nav {
     display: block;
+    width: 100%;
+  }
+
+  .admin-main {
+    width: 100%;
   }
 }
