@@ -69,6 +69,7 @@ export default function PassengerRoutes() {
         />
 
         <div className="routes-list">
+          {filtered.length === 0 && <p className="routes-empty">No route or stoppage found.</p>}
           {filtered.map((route) => {
             const isFav = favourites.includes(route.id);
             return (

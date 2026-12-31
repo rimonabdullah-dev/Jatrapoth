@@ -33,14 +33,29 @@
   margin-bottom: calc(2 * var(--spacing));
 }
 
+.fare-card {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
 .fare-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  text-align: left;
+}
+
+.fare-card-note {
+  margin: 0;
+  color: var(--color-muted);
   text-align: center;
 }
 
 .fare-card-title {
   font-size: 1.5rem;
   color: var(--color-primary);
-  margin-bottom: var(--spacing);
+  margin: 0;
+  text-align: center;
 }
 
 .home-quick-links {
@@ -49,6 +64,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--spacing);
+  padding: 0 var(--spacing);
 }
 
 .quick-link-card {

@@ -28,6 +28,7 @@ function App() {
           <Route path="news" element={<PassengerNews />} />
           <Route path="profile" element={<PassengerProfile />} />
           <Route path="rating" element={<PassengerRating />} />
+          <Route path="*" element={<Navigate to="/passenger" replace />} />
         </Route>
         <Route path="/passenger/login" element={<PassengerLogin />} />
         <Route path="/passenger/register" element={<PassengerRegister />} />

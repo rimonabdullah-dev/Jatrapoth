@@ -51,6 +51,11 @@
   margin-bottom: var(--spacing);
 }
 
+.routes-empty {
+  text-align: center;
+  color: var(--color-muted);
+}
+
 .route-badge {
   font-size: 1.125rem;
   font-weight: 700;
@@ -90,6 +95,7 @@
 }
 
 .route-actions .btn {
+  gap: 0.5rem;
   text-decoration: none;
   flex: 1 1 auto;
 }
@@ -99,7 +105,7 @@
 }
 
 @media (max-width: 768px) {
-  .routes-page { padding: 0; }
+  .routes-page { padding: var(--spacing); }
   .routes-title { font-size: 1.75rem; }
   .route-card { padding: var(--spacing); }
   .route-actions { flex-direction: column; }

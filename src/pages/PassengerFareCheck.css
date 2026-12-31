@@ -159,7 +159,7 @@
 }
 
 @media (max-width: 768px) {
-  .fare-check-page { padding: 0; }
+  .fare-check-page { padding: var(--spacing); }
   .fare-details { grid-template-columns: 1fr; gap: 8px; }
   .fare-result { padding: var(--spacing); }
   .fare-amount { font-size: 2rem; }

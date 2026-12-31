@@ -42,12 +42,13 @@ export default function PassengerHome() {
           <Card padding={false} className="fare-card">
             <div className="fare-card-body">
               <h2 className="fare-card-title">Check fare</h2>
-              <Select value={from} onChange={(e) => setFrom(e.target.value)} placeholder="From">
+              <Select id="home-from" label="From" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Select stop">
                 {stops.map((s) => <option key={s} value={s}>{s}</option>)}
               </Select>
-              <Select value={to} onChange={(e) => setTo(e.target.value)} placeholder="To">
+              <Select id="home-to" label="To" value={to} onChange={(e) => setTo(e.target.value)} placeholder="Select stop">
                 {stops.map((s) => <option key={s} value={s}>{s}</option>)}
               </Select>
+              {from && to && from === to && <p className="fare-card-note">Choose two different stops.</p>}
               <Button variant="primary" onClick={checkFare} disabled={!from || !to || from === to}>Check fare</Button>
             </div>
           </Card>

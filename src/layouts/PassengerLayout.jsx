@@ -1,5 +1,5 @@
-import { useState, startTransition } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { useState, useEffect, startTransition } from 'react';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn } from 'lucide-react';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
 import MobileNav from '../components/common/MobileNav/MobileNav.jsx';
@@ -30,6 +30,19 @@ export default function PassengerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // Close the phone menu when the page changes.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMobileOpen(false);
+  }
+
+  // A new page starts at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const links = user
     ? desktopLinks.filter((l) => l.to !== '/passenger/login')

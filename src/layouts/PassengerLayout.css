@@ -6,11 +6,11 @@
 
 .passenger-main {
   flex: 1;
-  padding-bottom: 64px;
 }
 
-@media (min-width: 769px) {
-  .passenger-main {
-    padding-bottom: 0;
+/* Keep the footer above the fixed bottom bar on phones. */
+@media (max-width: 768px) {
+  .passenger-layout {
+    padding-bottom: 64px;
   }
 }

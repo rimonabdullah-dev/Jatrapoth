@@ -73,3 +73,14 @@
     transform: translateY(0);
   }
 }
+
+/* Narrow desktop / tablet: drop the icons so the links fit. */
+@media (min-width: 769px) and (max-width: 960px) {
+  .navbar-links {
+    gap: 0;
+  }
+
+  .navbar-links svg {
+    display: none;
+  }
+}
