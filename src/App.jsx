@@ -4,6 +4,7 @@ import OwnerLayout from './layouts/OwnerLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
 import PassengerHome from './pages/PassengerHome.jsx';
 import PassengerFareCheck from './pages/PassengerFareCheck.jsx';
+import PassengerRoutes from './pages/PassengerRoutes.jsx';
 import './styles/global.css';
 
 function App() {
@@ -14,7 +15,7 @@ function App() {
         <Route path="/passenger/*" element={<PassengerLayout />}>
           <Route index element={<PassengerHome />} />
           <Route path="fare" element={<PassengerFareCheck />} />
-          <Route path="routes" element={<div className="page-container"><h1>Routes (not implemented yet)</h1></div>} />
+          <Route path="routes" element={<PassengerRoutes />} />
           <Route path="report" element={<div className="page-container"><h1>Report (not implemented yet)</h1></div>} />
           <Route path="track" element={<div className="page-container"><h1>Track (not implemented yet)</h1></div>} />
           <Route path="news" element={<div className="page-container"><h1>News (not implemented yet)</h1></div>} />
