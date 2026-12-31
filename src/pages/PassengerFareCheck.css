@@ -4,8 +4,8 @@
 .fare-page-title{font-size:2.25rem;line-height:1.2;color:var(--color-text);margin:0 0 24px;font-weight:800;}
 .fare-page-subtitle{display:none}
 .fare-form-card{grid-column:1;grid-row:1;margin-top:78px;border:0;background:transparent;}
-.fare-form-body{gap:18px}
-.fare-form-row{gap:7px}
+.fare-form-body{display:flex;flex-direction:column;gap:18px;padding:24px;}
+.fare-form-row{display:flex;flex-direction:column;gap:7px;}
 .fare-form-row label{font-weight:650;font-size:.9rem}
 .fare-form-row select{min-height:54px;border-radius:14px}
 .fare-btn{min-height:54px;width:100%;margin-top:0}
@@ -13,7 +13,7 @@
 .fare-route-title{font-size:1rem;color:rgba(255,255,255,.7);font-weight:500;margin:0 0 8px;}
 .fare-amount{font-size:4.4rem;line-height:1;color:var(--color-accent);margin:0 0 12px;font-weight:850;}
 .fare-sample{color:rgba(255,255,255,.65);margin:0 0 50px;}
-.fare-details{border-top:2px dashed rgba(255,255,255,.35);padding-top:30px;margin-top:0;gap:18px;}
+.fare-details{display:flex;flex-direction:column;border-top:2px dashed rgba(255,255,255,.35);padding-top:30px;margin-top:0;gap:18px;}
 .fare-detail-label{color:rgba(255,255,255,.65)}
 .fare-detail-value{color:#fff;font-size:1.1rem}
 .fare-report-link{grid-column:1;grid-row:2;color:#9d3b2e;font-weight:700;margin:0 0 0 0;}

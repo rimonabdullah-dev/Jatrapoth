@@ -4,8 +4,11 @@
 .pform{display:flex;flex-direction:column;gap:18px}
 .pform-select{width:100%;min-height:58px}
 .pform .textarea{min-height:145px}
-.stars{border:0;margin:0;padding:18px 22px;background:var(--color-primary);border-radius:22px;color:#fff;}
-.stars .input-label{display:block;color:rgba(255,255,255,.72);text-align:center;margin-bottom:14px;font-size:1rem;font-weight:500}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border:0;margin:0;padding:18px 22px;background:var(--color-primary);border-radius:22px;color:#fff;}
+.star{position:relative;padding:4px;cursor:pointer;color:rgba(255,255,255,.4)}
+.star input{position:absolute;opacity:0;pointer-events:none;width:0;height:0;margin:0;}
+.star--on{color:var(--color-accent)}
+.stars legend, .stars legend.input-label { display:block; width:100%; max-width:100%; overflow-wrap:anywhere; white-space:normal; color:#fff !important; font-weight:700; }
 .star{padding:5px;color:rgba(255,255,255,.4)}
 .star--on{color:var(--color-accent)}
 .star svg{width:42px;height:42px;fill:currentColor;stroke-width:1.4}

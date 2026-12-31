@@ -12,6 +12,9 @@ export default function PassengerRoutes() {
   const [favourites, setFavourites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const allSuggestions = routes.flatMap((route) => [route.name, route.from, route.to, ...route.stops]).filter((v, i, a) => a.indexOf(v) === i);
+  const suggestions = query.trim() ? allSuggestions.filter((s) => s.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 8) : allSuggestions.slice(0, 8);
 
   useEffect(() => {
     Promise.all([getRoutes(), getFavouriteRoutes()]).then(([routeList, favIds]) => {
@@ -59,14 +62,29 @@ export default function PassengerRoutes() {
           <h1 className="routes-title">Routes</h1>
         </header>
 
-        <input
-          type="text"
-          className="input routes-search"
-          placeholder="Search stoppage or bus"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search stoppage or bus"
-        />
+        <div className="routes-search-wrap">
+          <input
+            type="text"
+            className="input routes-search"
+            placeholder="Search stoppage or bus"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => setShowSuggestions(true)}
+            onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+            aria-label="Search stoppage or bus"
+          />
+          {showSuggestions && suggestions.length > 0 && (
+            <ul className="routes-suggestions">
+              {suggestions.map((s) => (
+                <li key={s}>
+                  <button type="button" onMouseDown={() => { setQuery(s); setShowSuggestions(false); }}>
+                    {s}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         <div className="routes-list">
           {filtered.length === 0 && <p className="routes-empty">No route or stoppage found.</p>}

@@ -38,7 +38,7 @@ export default function PassengerHome() {
       <section className="home-hero">
         <div className="home-hero-content">
           <h1 className="home-hero-title">Know your fare before you ride.</h1>
-          <p className="home-hero-subtitle">Check fares on Dhaka local buses. No account needed.</p>
+
           <Card padding={false} className="fare-card">
             <div className="fare-card-body">
               <h2 className="fare-card-title">Check fare</h2>
