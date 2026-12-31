@@ -1,2 +1,4 @@
-// Bus management service stub.
-export const getBuses = async () => [];
+import { SAMPLE_BUSES } from '../data/buses.js';
+
+// Bus service (mock).
+export const getBuses = async () => [...SAMPLE_BUSES];

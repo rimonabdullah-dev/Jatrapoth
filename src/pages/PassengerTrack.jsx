@@ -1,95 +1,78 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
-import Button from '../components/common/Button/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getComplaints } from '../services/complaint.js';
+import { COMPLAINT_STATUSES } from '../data/complaints.js';
 import './PassengerTrack.css';
+
+const stepNotes = { Pending: 'submitted', Reviewed: 'being checked', Resolved: 'not yet' };
+
+const formatDate = (when) =>
+  new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 export default function PassengerTrack() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [complaints, setComplaints] = useState([]);
-  const [loadingData, setLoadingData] = useState(true);
+  const [complaints, setComplaints] = useState(null);
+  const isPassenger = user?.role === 'Passenger';
 
   useEffect(() => {
-    if (user?.role !== 'Passenger') {
-      navigate('/passenger/login', { replace: true });
-    }
-  }, [user, navigate]);
+    if (!isPassenger) navigate('/passenger/login', { replace: true });
+  }, [isPassenger, navigate]);
 
   useEffect(() => {
-    if (user?.role !== 'Passenger') return;
+    if (!isPassenger) return;
     let cancelled = false;
-    async function load() {
-      const data = await getComplaints();
-      if (!cancelled) {
-        setComplaints(data);
-        setLoadingData(false);
-      }
-    }
-    load();
+    getComplaints(user.id).then((list) => {
+      if (!cancelled) setComplaints(list);
+    });
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [isPassenger, user?.id]);
 
-  if (user?.role !== 'Passenger') return null;
-
-  const statusColor = (status) => {
-    if (status === 'Pending') return 'status-pending';
-    if (status === 'Reviewed') return 'status-reviewed';
-    if (status === 'Resolved') return 'status-resolved';
-    return '';
-  };
+  if (!isPassenger) return null;
 
   return (
     <div className="track-page">
-      <main className="track-main">
-        <div className="track-header">
-          <h2 className="track-title">My complaints</h2>
-          <Button
-            variant="primary"
-            type="button"
-            className="track-new-btn"
-            onClick={() => navigate('/passenger/report')}
-          >
-            New complaint
-          </Button>
-        </div>
+      <div className="track-header">
+        <h1 className="track-title">My complaints</h1>
+        <Link to="/passenger/report" className="track-new">New complaint</Link>
+      </div>
 
-        {loadingData ? (
-          <p className="track-loading">Loading...</p>
-        ) : complaints.length === 0 ? (
-          <p className="track-empty">No complaints yet.</p>
-        ) : (
-          <div className="track-list">
-            {complaints.map((c) => (
-              <Card key={c.id} className="track-card">
-                <div className="track-card-head">
-                  <span className="track-bus">{c.bus}</span>
-                  <span className={`track-status ${statusColor(c.status)}`}>
-                    {c.status}
-                  </span>
-                </div>
-                <div className="track-type">{c.type}</div>
-                <div className="track-when">{c.when}</div>
-                <div className="track-details">{c.details}</div>
-                {c.status === 'Resolved' && (
-                  <Button
-                    variant="primary"
-                    type="button"
-                    className="track-rate-btn"
-                    onClick={() => navigate('/passenger/rating')}
-                  >
-                    Rate this bus
-                  </Button>
-                )}
-              </Card>
-            ))}
-          </div>
-        )}
-      </main>
+      {complaints === null && <p className="track-empty">Loading...</p>}
+      {complaints?.length === 0 && <p className="track-empty">No complaints yet.</p>}
+
+      <div className="track-list">
+        {complaints?.map((c) => (
+          <Card key={c.id}>
+            <div className="track-card-head">
+              <h2 className="track-type">{c.type}</h2>
+              <span className={`track-status status-${c.status.toLowerCase()}`}>{c.status}</span>
+            </div>
+            <p className="track-meta">{c.bus.name} · {c.bus.route} · {formatDate(c.when)}</p>
+
+            {c.status === 'Resolved' ? (
+              <Link to="/passenger/rating" className="track-rate">Rate this bus</Link>
+            ) : (
+              <ol className="track-steps">
+                {COMPLAINT_STATUSES.map((step, i) => {
+                  const done = i <= COMPLAINT_STATUSES.indexOf(c.status);
+                  return (
+                    <li key={step} className={done ? 'track-step track-step--done' : 'track-step'}>
+                      {step}
+                      <span className="track-step-note">
+                        {' · '}{stepNotes[step]}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,21 +1,28 @@
 import { SAMPLE_COMPLAINTS } from '../data/complaints.js';
+import { SAMPLE_BUSES } from '../data/buses.js';
 
-// In-memory complaint store (mock). Shared across panels.
+// In-memory complaint store (mock). Lost on page refresh.
 const complaints = [...SAMPLE_COMPLAINTS];
 
-export const getComplaints = async () => {
-  return [...complaints];
-};
+const withBus = (complaint) => ({
+  ...complaint,
+  bus: SAMPLE_BUSES.find((b) => b.id === complaint.busId),
+});
 
-export const addComplaint = async ({ bus, type, when, details }) => {
-  const newComplaint = {
+export const getComplaints = async (passengerId) =>
+  complaints.filter((c) => c.passengerId === passengerId).map(withBus);
+
+export const addComplaint = async ({ passengerId, busId, type, when, details, evidence }) => {
+  const complaint = {
     id: `cmp-${Date.now()}`,
-    bus,
+    passengerId,
+    busId,
     type,
     when,
     details,
+    evidence,
     status: 'Pending',
   };
-  complaints.unshift(newComplaint);
-  return newComplaint;
+  complaints.unshift(complaint);
+  return withBus(complaint);
 };

@@ -1,27 +1,27 @@
 // Sample complaint data (mock). Shared across panels.
+export const COMPLAINT_TYPES = ['Overcharging', 'Harassment', 'Rash driving', 'Other'];
+
+export const COMPLAINT_STATUSES = ['Pending', 'Reviewed', 'Resolved'];
+
 export const SAMPLE_COMPLAINTS = [
   {
     id: 'cmp-1',
-    bus: 'Bus A-12 Uttara-Motijheel',
+    passengerId: 'u-1',
+    busId: 'bus-1',
     type: 'Overcharging',
-    when: '2026-12-20T10:30',
-    details: 'Charged 20tk extra',
-    status: 'Pending',
-  },
-  {
-    id: 'cmp-2',
-    bus: 'Bus A-12 Airport-Farmgate',
-    type: 'Rash driving',
-    when: '2026-12-18T14:15',
-    details: 'Speeding on Airport Road',
+    when: '2026-12-24T10:30',
+    details: 'Sample complaint: the conductor asked for more than the listed fare.',
+    evidence: null,
     status: 'Reviewed',
   },
   {
-    id: 'cmp-3',
-    bus: 'Bus A-12 Banani-Motijheel',
-    type: 'Harassment',
-    when: '2026-12-15T09:00',
-    details: 'Driver was rude',
+    id: 'cmp-2',
+    passengerId: 'u-1',
+    busId: 'bus-1',
+    type: 'Rash driving',
+    when: '2026-12-10T14:15',
+    details: 'Sample complaint: the bus was driven dangerously.',
+    evidence: null,
     status: 'Resolved',
   },
 ];
