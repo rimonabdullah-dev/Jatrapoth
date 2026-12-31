@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, MapPin, Megaphone, User } from 'lucide-react';
 import Card from '../components/common/Card/Card.jsx';
@@ -9,7 +9,10 @@ import './PassengerHome.css';
 
 export default function PassengerHome() {
   const navigate = useNavigate();
-  const [stops] = useState(getFareStops());
+  const [stops, setStops] = useState([]);
+  useEffect(() => {
+    getFareStops().then((result) => setStops(result ?? []));
+  }, []);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
 
@@ -46,7 +49,7 @@ export default function PassengerHome() {
         </div>
       </section>
 
-      <section className="quick-links">
+      <section className="home-quick-links">
         {quickLinks.map((q, i) => {
           const Icon = q.icon;
           return (
