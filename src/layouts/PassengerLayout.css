@@ -1,16 +1,4 @@
-.passenger-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.passenger-main {
-  flex: 1;
-}
-
-/* Keep the footer above the fixed bottom bar on phones. */
-@media (max-width: 768px) {
-  .passenger-layout {
-    padding-bottom: 64px;
-  }
-}
+.passenger-layout { min-height:100vh; display:flex; flex-direction:column; }
+.passenger-main { flex:1; }
+.footer { background:var(--color-bg); border-top:1px solid var(--color-border); color:var(--color-muted); margin-top:48px; }
+@media(max-width:768px){ .passenger-layout{padding-bottom:64px;} .footer{display:none;} }

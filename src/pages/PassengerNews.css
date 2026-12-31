@@ -1,28 +1,10 @@
-.news-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: var(--spacing) var(--spacing) 80px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing);
-}
-
-.news-title {
-  font-size: 1.75rem;
-  margin: 0;
-}
-
-.news-date {
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  margin: 0;
-}
-
-.news-heading {
-  font-size: 1.1rem;
-  margin: 0.25rem 0;
-}
-
-.news-message {
-  margin: 0;
-}
+.news-page{max-width:900px;margin:0 auto;padding:52px 5vw 70px;display:flex;flex-direction:column;gap:18px}
+.news-title{font-size:2.2rem;margin:0 0 4px;font-weight:800;color:var(--color-text)}
+.news-page .card{padding:24px;border-radius:24px}
+.news-page .card:first-of-type{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.news-page .card:first-of-type .news-date{color:var(--color-accent)}
+.news-page .card:first-of-type .news-message{color:rgba(255,255,255,.8)}
+.news-date{color:var(--color-muted);font-size:.88rem;margin:0 0 12px}
+.news-heading{font-size:1.25rem;margin:0 0 8px;font-weight:750}
+.news-message{margin:0;line-height:1.55}
+@media(max-width:768px){.news-page{padding:30px 26px 55px;gap:16px}.news-title{font-size:2rem}.news-page .card{padding:22px 20px}.news-heading{font-size:1.2rem}}

@@ -1,121 +1,35 @@
-.track-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: var(--spacing) var(--spacing) 80px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing);
-}
-
-.track-header {
-  display: contents;
-}
-
-.track-title {
-  order: -1;
-  font-size: 1.75rem;
-}
-
-.track-new {
-  order: 1;
-  display: block;
-  text-align: center;
-  padding: 0.625rem 1rem;
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.track-new:hover {
-  text-decoration: none;
-  background: var(--color-primary-dark);
-}
-
-.track-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing);
-}
-
-.track-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.track-type {
-  font-size: 1.1rem;
-}
-
-.track-status {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.25rem 0.625rem;
-  border-radius: 999px;
-  color: #fff;
-}
-
-.status-pending {
-  background: var(--color-warning);
-}
-
-.status-reviewed {
-  background: var(--color-primary);
-}
-
-.status-resolved {
-  background: var(--color-success);
-}
-
-.track-meta,
-.track-empty {
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  margin: 0.25rem 0 0.75rem;
-}
-
-.track-steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.track-step {
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-left: 3px solid var(--color-border);
-  color: var(--color-muted);
-}
-
-.track-step--done {
-  border-color: var(--color-primary);
-  color: var(--color-text);
-}
-
-.track-rate {
-  color: var(--color-primary);
-}
-
-@media (min-width: 769px) {
-  .track-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .track-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-
-  .track-step {
-    padding: 0.5rem 0 0;
-    border-left: none;
-    border-top: 3px solid var(--color-border);
-  }
-
-  .track-step-note {
-    display: none;
-  }
+.track-page{max-width:900px;margin:0 auto;padding:52px 5vw 70px;display:flex;flex-direction:column;gap:20px}
+.track-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.track-title{font-size:2.2rem;margin:0;font-weight:800;color:var(--color-text)}
+.track-new{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;background:var(--color-accent);color:#1b2824;border-radius:14px;font-weight:750}
+.track-list{display:flex;flex-direction:column;gap:18px}
+.track-list > .card{padding:26px;border-radius:24px}
+.track-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.track-type{font-size:1.2rem;margin:0;font-weight:750}
+.track-status{font-size:.82rem;font-weight:750;padding:7px 14px;border-radius:30px;color:#6f5714;background:#fff0c8}
+.status-reviewed{background:#fff0c8;color:#80621b}.status-resolved{background:#dcefe8;color:#155b49}
+.track-meta{font-size:.92rem;color:var(--color-muted);margin:12px 0 20px}
+.track-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+.track-step{position:relative;padding:10px 0 10px 42px;border:0;color:#a1a9a5;font-size:1rem}
+.track-step::before{content:"";position:absolute;left:0;top:14px;width:14px;height:14px;border:3px solid #d9d4c8;border-radius:50%;background:#fff}
+.track-step:not(:last-child)::after{content:"";position:absolute;left:7px;top:30px;height:calc(100% - 12px);width:3px;background:#ddd8cd}
+.track-step--done{color:var(--color-text);font-weight:700}
+.track-step--done::before{background:var(--color-primary);border-color:var(--color-primary)}
+.track-step--done:not(:last-child)::after{background:var(--color-primary)}
+.track-rate{color:var(--color-primary);font-weight:750}
+.track-empty{color:var(--color-muted)}
+@media(max-width:768px){
+ .track-page{padding:30px 26px 55px;gap:18px}
+ .track-header{display:contents}
+ .track-title{order:-1;font-size:2rem}
+ .track-new{order:2;min-height:58px;width:100%;}
+ .track-list{order:1;gap:16px}
+ .track-list > .card{padding:22px 20px;border-radius:24px}
+ .track-card-head{align-items:flex-start}
+ .track-type{font-size:1.12rem}
+ .track-status{font-size:.78rem;white-space:nowrap}
+ .track-meta{margin:12px 0 18px}
+ .track-step{padding:9px 0 9px 40px}
+ .track-step::before{top:12px}
+ .track-step-note{font-weight:400;color:var(--color-muted)}
 }
