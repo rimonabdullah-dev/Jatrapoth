@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Bus, MessageCircle, Megaphone } from 'lucide-react';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
-import { calculateFare } from '../services/fare.js';
+import { calculateFare, getFareStops } from '../services/fare.js';
 import './PassengerFareCheck.css';
 
 export default function PassengerFareCheck() {
@@ -15,7 +15,12 @@ export default function PassengerFareCheck() {
   const [to, setTo] = useState(toParam);
   const [fare, setFare] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [stops, setStops] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    getFareStops().then((result) => setStops(result ?? []));
+  }, []);
 
   useEffect(() => {
     calculateFare(from, to).then((result) => {
@@ -23,10 +28,6 @@ export default function PassengerFareCheck() {
       setLoading(false);
     });
   }, [from, to]);
-
-  const stops = [
-    'Uttara', 'Airport', 'Banani', 'Mohakhali', 'Farmgate', 'Motijheel', 'Gulshan'
-  ];
 
   return (
     <div className="page-container">

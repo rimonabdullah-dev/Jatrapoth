@@ -1,11 +1,13 @@
-// Fare rules (mock). Keep configurable; NOT official BRTA rates.
-// Keys are canonical "from-to" route pairs.
-export const SAMPLE_FARES = {
-  'Uttara-Farmgate': { distance: 14, perKm: 2.50, minimum: 10, fare: 35 },
-  'Uttara-Motijheel': { distance: 18, perKm: 2.50, minimum: 10, fare: 45 },
-  'Farmgate-Motijheel': { distance: 6, perKm: 2.00, minimum: 10, fare: 12 },
-  'Mirpur-Farmgate': { distance: 10, perKm: 2.50, minimum: 10, fare: 25 },
-  'Banani-Motijheel': { distance: 8, perKm: 2.50, minimum: 10, fare: 20 },
-  'Mohakhali-Farmgate': { distance: 5, perKm: 2.00, minimum: 10, fare: 10 },
-  'Airport-Uttara': { distance: 12, perKm: 2.50, minimum: 10, fare: 30 },
-};
+// Route A-12 (mock, not official BRTA rates). Stop positions in km from route start.
+export const ROUTE_STOPS = [
+  { name: 'Uttara', km: 0 },
+  { name: 'Airport', km: 3 },
+  { name: 'Banani', km: 7 },
+  { name: 'Mohakhali', km: 8.5 },
+  { name: 'Farmgate', km: 14 },
+  { name: 'Shahbag', km: 16.5 },
+  { name: 'Motijheel', km: 20 },
+];
+
+export const FARE_RATE_PER_KM = 2.50;
+export const FARE_MINIMUM = 10;
