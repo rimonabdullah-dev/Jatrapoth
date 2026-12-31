@@ -1,95 +1,64 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
-import './PassengerLogin.css';
+import './Auth.css';
 
-const roles = ['Passenger', 'Owner', 'Admin'];
+const homeByRole = { Passenger: '/passenger', Owner: '/owner', Admin: '/admin' };
 
 export default function PassengerLogin() {
-  const [username, setUsername] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('Passenger');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { login } = useAuth();
 
-  const handleLogin = async () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!identifier.trim() || !password) {
+      setError('Enter your phone or email and your password.');
+      return;
+    }
     setError('');
     setIsLoading(true);
     try {
-      await login({ role, username, password });
+      const user = await login({ identifier, password });
+      navigate(homeByRole[user.role]);
+    } catch (err) {
+      setError(err.message);
       setIsLoading(false);
-      if (role === 'Owner') {
-        navigate('/owner');
-      } else if (role === 'Admin') {
-        navigate('/admin');
-      } else {
-        navigate('/passenger');
-      }
-    } catch {
-      setIsLoading(false);
-      setError('Login failed. Please try again.');
     }
   };
 
   return (
-    <div className="login-page">
-      <main className="login-main">
-        <Card className="login-card">
-          <h2 className="login-title">Welcome to Jatrapoth</h2>
-          <p className="login-subtitle">Log in to continue</p>
+    <div className="auth-page">
+      <section className="auth-intro">
+        <Link to="/passenger" className="auth-brand">Jatrapoth</Link>
+        <p className="auth-headline auth-desktop">A fairer ride starts with knowing the fare.</p>
+        <p className="auth-tagline auth-phone">Log in to report a bus and follow your complaint.</p>
+      </section>
 
-          {error && <p className="login-error">{error}</p>}
+      <main className="auth-main">
+        <Card className="auth-card">
+          <h1 className="auth-title">Welcome back</h1>
+          {state?.registered && !error && <p className="auth-success">Account created. Please log in.</p>}
+          {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <div className="login-form">
-            <select
-              className="login-select"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-            >
-              {roles.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <Input id="identifier" label="Phone or email" value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
+            <Input id="password" label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Button type="submit" disabled={isLoading}>Log in</Button>
+          </form>
 
-            <Input
-              id="username"
-              label="Username"
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username"
-              required
-            />
-
-            <Input
-              id="password"
-              label="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              required
-            />
-
-            <Button
-              variant="primary"
-              className="login-btn"
-              onClick={handleLogin}
-              disabled={isLoading}
-            >
-              {isLoading ? 'Logging in...' : 'Sign In'}
-            </Button>
-
-            <div className="login-footer">
-              <Link to="/passenger/fare">Fare check</Link>
-              <Link to="/passenger/routes">Routes</Link>
+          <div className="auth-links">
+            <Link to="/passenger/register">Create passenger account</Link>
+            <div className="auth-links-row">
+              <Link to="/passenger">Continue as guest</Link>
+              <Link to="/owner/register">Register as bus owner</Link>
             </div>
           </div>
         </Card>

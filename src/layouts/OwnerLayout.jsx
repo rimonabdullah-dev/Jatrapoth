@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, MessageCircle, BarChart2, Bus } from 'lucide-react';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
 import Footer from '../components/common/Footer/Footer.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import './OwnerLayout.css';
 
 const sidebarItems = [
@@ -15,11 +16,19 @@ const sidebarItems = [
 
 export default function OwnerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    setMobileOpen(false);
+    logout();
+    navigate('/passenger/login');
+  };
   return (
     <div className="owner-layout">
       <Sidebar
         items={sidebarItems}
-        onLogout={() => {}}
+        onLogout={handleLogout}
       />
       <div className="owner-mobile-nav">
         <Navbar
@@ -28,7 +37,7 @@ export default function OwnerLayout() {
           onToggleMenu={() => setMobileOpen((v) => !v)}
           onNavClick={() => setMobileOpen(false)}
           mobileOpen={mobileOpen}
-          onLogout={() => {}}
+          onLogout={handleLogout}
         />
       </div>
       <div className="owner-main">

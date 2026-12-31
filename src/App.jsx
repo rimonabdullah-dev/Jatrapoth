@@ -24,10 +24,11 @@ function App() {
           <Route path="track" element={<PassengerTrack />} />
           <Route path="news" element={<div className="page-container"><h1>News (not implemented yet)</h1></div>} />
           <Route path="profile" element={<div className="page-container"><h1>Profile (not implemented yet)</h1></div>} />
-          <Route path="login" element={<PassengerLogin />} />
-          <Route path="register" element={<PassengerRegister />} />
           <Route path="rating" element={<div className="page-container"><h1>Rate this bus (placeholder)</h1></div>} />
         </Route>
+        <Route path="/passenger/login" element={<PassengerLogin />} />
+        <Route path="/passenger/register" element={<PassengerRegister />} />
+        <Route path="/owner/register" element={<div className="page-container"><h1>Owner registration (not implemented yet)</h1></div>} />
         <Route path="/owner/*" element={<OwnerLayout />}>
           <Route index element={<div className="page-container"><h1>Owner Dashboard (not implemented yet)</h1></div>} />
           <Route path="buses" element={<div className="page-container"><h1>My Buses (not implemented yet)</h1></div>} />

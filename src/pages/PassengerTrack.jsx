@@ -13,13 +13,13 @@ export default function PassengerTrack() {
   const [loadingData, setLoadingData] = useState(true);
 
   useEffect(() => {
-    if (!user) {
+    if (user?.role !== 'Passenger') {
       navigate('/passenger/login', { replace: true });
     }
   }, [user, navigate]);
 
   useEffect(() => {
-    if (!user) return;
+    if (user?.role !== 'Passenger') return;
     let cancelled = false;
     async function load() {
       const data = await getComplaints();
@@ -34,7 +34,7 @@ export default function PassengerTrack() {
     };
   }, [user]);
 
-  if (!user) return null;
+  if (user?.role !== 'Passenger') return null;
 
   const statusColor = (status) => {
     if (status === 'Pending') return 'status-pending';

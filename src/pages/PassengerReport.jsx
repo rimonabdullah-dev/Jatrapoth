@@ -21,12 +21,12 @@ export default function PassengerReport() {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    if (!user) {
+    if (user?.role !== 'Passenger') {
       navigate('/passenger/login', { replace: true });
     }
   }, [user, navigate]);
 
-  if (!user) return null;
+  if (user?.role !== 'Passenger') return null;
 
   const buses = [
     'Bus A-12 Uttara-Motijheel',
