@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Bus, MessageCircle, Megaphone } from 'lucide-react';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import { calculateFare, getFareStops } from '../services/fare.js';
@@ -8,26 +7,70 @@ import './PassengerFareCheck.css';
 
 export default function PassengerFareCheck() {
   const location = useLocation();
+  const navigate = useNavigate();
   const searchParams = new URLSearchParams(location.search);
-  const fromParam = searchParams.get('from') || 'Uttara';
-  const toParam = searchParams.get('to') || 'Farmgate';
+  const fromParam = searchParams.get('from') || '';
+  const toParam = searchParams.get('to') || '';
+
+  const [stops, setStops] = useState([]);
   const [from, setFrom] = useState(fromParam);
   const [to, setTo] = useState(toParam);
   const [fare, setFare] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [stops, setStops] = useState([]);
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [resultVisible, setResultVisible] = useState(false);
+  const [sameStop, setSameStop] = useState(false);
 
   useEffect(() => {
     getFareStops().then((result) => setStops(result ?? []));
   }, []);
 
+  // When arriving from Home with valid from & to, show fare immediately.
   useEffect(() => {
+    if (fromParam && toParam) {
+      if (fromParam === toParam) {
+        setSameStop(true);
+        return;
+      }
+      setLoading(true);
+      calculateFare(fromParam, toParam).then((result) => {
+        setFare(result);
+        setLoading(false);
+        setResultVisible(true);
+      });
+    }
+  }, []);
+
+  const handleFromChange = (e) => {
+    setFrom(e.target.value);
+    setResultVisible(false);
+    setFare(null);
+    setSameStop(false);
+  };
+
+  const handleToChange = (e) => {
+    setTo(e.target.value);
+    setResultVisible(false);
+    setFare(null);
+    setSameStop(false);
+  };
+
+  const handleShowFare = () => {
+    if (!from || !to) return;
+    if (from === to) {
+      setSameStop(true);
+      setFare(null);
+      setResultVisible(false);
+      return;
+    }
+    setSameStop(false);
+    setLoading(true);
+    setResultVisible(false);
     calculateFare(from, to).then((result) => {
       setFare(result);
       setLoading(false);
+      setResultVisible(true);
     });
-  }, [from, to]);
+  };
 
   return (
     <div className="page-container">
@@ -39,84 +82,60 @@ export default function PassengerFareCheck() {
 
         <Card padding={false} className="fare-form-card">
           <div className="fare-form-body">
-            <h2 className="fare-form-title">Calculate fare</h2>
-
             <div className="fare-form-row">
               <label htmlFor="from-select">From</label>
-              <select id="from-select" className="input" value={from} onChange={(e) => {
-                setFrom(e.target.value);
-                setLoading(true);
-              }}>
+              <select id="from-select" className="input" value={from} onChange={handleFromChange}>
+                <option value="">Select stop</option>
                 {stops.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
 
             <div className="fare-form-row">
               <label htmlFor="to-select">To</label>
-              <select id="to-select" className="input" value={to} onChange={(e) => {
-                setTo(e.target.value);
-                setLoading(true);
-              }}>
+              <select id="to-select" className="input" value={to} onChange={handleToChange}>
+                <option value="">Select stop</option>
                 {stops.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
 
-            {loading && <p className="fare-loading">Calculating fare...</p>}
+            <Button variant="primary" className="fare-btn" onClick={handleShowFare} disabled={!from || !to || from === to}>
+              Show fare
+            </Button>
 
-            {!loading && !fare && <p className="fare-not-found">Fare not available for this route.</p>}
+            {loading && <p className="fare-loading">Calculating fare...</p>}
+            {sameStop && !loading && <p className="fare-same-stop">Choose two different stops.</p>}
           </div>
         </Card>
 
-        {fare && (
+        {resultVisible && !loading && fare && (
           <div className="fare-result">
-            <h2 className="fare-result-title">Fare result</h2>
-
-            <div className="fare-route-info">
-              <p className="fare-route-label">From</p>
-              <p className="fare-route-value">{from}</p>
-            </div>
-
-            <div className="fare-route-info">
-              <p className="fare-route-label">To</p>
-              <p className="fare-route-value">{to}</p>
-            </div>
-
+            <h2 className="fare-route-title">{from} to {to}</h2>
+            <p className="fare-amount">৳ {fare.fare}</p>
+            <p className="fare-sample">Sample fare</p>
             <div className="fare-details">
-              <p className="fare-distance">Distance: <span>{fare.distance} km</span></p>
-              <p className="fare-per-km">Per km: <span>৳ {fare.perKm} per km</span></p>
-              <p className="fare-minimum">Minimum: <span>৳ {fare.minimum}</span></p>
-              <p className="fare-final">Total: <span>৳ {fare.fare}</span></p>
+              <div className="fare-detail">
+                <span className="fare-detail-label">Distance</span>
+                <span className="fare-detail-value">{fare.distance} km</span>
+              </div>
+              <div className="fare-detail">
+                <span className="fare-detail-label">Per km</span>
+                <span className="fare-detail-value">{fare.perKm}</span>
+              </div>
+              <div className="fare-detail">
+                <span className="fare-detail-label">Minimum</span>
+                <span className="fare-detail-value">৳ {fare.minimum}</span>
+              </div>
             </div>
-
-            <Button variant="primary" className="fare-btn">
-              <Bus size={18} /> Check again
-            </Button>
+            <Link to="/passenger/report" className="fare-report-link">Charged more? Report it</Link>
           </div>
         )}
 
-        {!fare && loading || (!fare && !loading) && (
+        {resultVisible && !loading && !fare && !sameStop && (
           <div className="fare-no-result">
-            <p>No fare data available for this route. The fare calculation service may need configuration.</p>
+            <p>No fare data available for this route.</p>
             <button className="btn btn--secondary" onClick={() => navigate('/passenger')} style={{ marginTop: '1rem' }}>Back to home</button>
           </div>
         )}
-
-        <section className="fare-features">
-          <Card padding={false} className="features-card">
-            <h3 className="features-title">Journey details</h3>
-            <ul className="features-list">
-              <li className="features-item">
-                <Bus size={20} /> Regular bus service on Dhaka routes
-              </li>
-              <li className="features-item">
-                <MessageCircle size={20} /> Fare checked instantly
-              </li>
-              <li className="features-item">
-                <Megaphone size={20} /> No account needed
-              </li>
-            </ul>
-          </Card>
-        </section>
       </section>
     </div>
   );
