@@ -1,17 +1,16 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Textarea from '../components/common/Textarea/Textarea.jsx';
 import Button from '../components/common/Button/Button.jsx';
-import Navbar from '../components/common/Navbar/Navbar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { addComplaint } from '../services/complaint.js';
 import './PassengerReport.css';
 
 export default function PassengerReport() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [bus, setBus] = useState('');
   const [whatHappened, setWhatHappened] = useState('');
   const [when, setWhen] = useState('');
@@ -73,7 +72,6 @@ export default function PassengerReport() {
 
   return (
     <div className="report-page">
-      <Navbar brand="Jatrapoth" links={[]} onLogout={logout} mobileOpen={false} />
       <main className="report-main">
         <Card className="report-card">
           <h2 className="report-title">Report a Complaint</h2>
@@ -145,10 +143,6 @@ export default function PassengerReport() {
             <Button variant="primary" type="submit" className="report-btn">
               Submit Complaint
             </Button>
-
-            <div className="report-footer">
-              <Link to="/passenger/login">Log out</Link>
-            </div>
           </form>
         </Card>
       </main>

@@ -2,14 +2,13 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
-import Navbar from '../components/common/Navbar/Navbar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getComplaints } from '../services/complaint.js';
 import './PassengerTrack.css';
 
 export default function PassengerTrack() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [complaints, setComplaints] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
 
@@ -46,7 +45,6 @@ export default function PassengerTrack() {
 
   return (
     <div className="track-page">
-      <Navbar brand="Jatrapoth" links={[]} onLogout={logout} mobileOpen={false} />
       <main className="track-main">
         <div className="track-header">
           <h2 className="track-title">My complaints</h2>

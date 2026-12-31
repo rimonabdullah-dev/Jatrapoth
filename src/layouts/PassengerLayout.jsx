@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn } from 'lucide-react';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
 import MobileNav from '../components/common/MobileNav/MobileNav.jsx';
 import Footer from '../components/common/Footer/Footer.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import './PassengerLayout.css';
 
 const desktopLinks = [
@@ -27,12 +28,25 @@ const mobileLinks = [
 
 export default function PassengerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const links = user
+    ? desktopLinks.filter((l) => l.to !== '/passenger/login')
+    : desktopLinks;
+
+  const handleLogout = () => {
+    setMobileOpen(false);
+    navigate('/passenger');
+    logout();
+  };
 
   return (
     <div className="passenger-layout">
       <Navbar
         brand="Jatrapoth"
-        links={desktopLinks}
+        links={links}
+        onLogout={user ? handleLogout : undefined}
         onToggleMenu={() => setMobileOpen((v) => !v)}
         onNavClick={() => setMobileOpen(false)}
         mobileOpen={mobileOpen}

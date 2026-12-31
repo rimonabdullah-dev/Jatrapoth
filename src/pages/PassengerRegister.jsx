@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
-import Navbar from '../components/common/Navbar/Navbar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import './PassengerRegister.css';
 
@@ -46,7 +45,6 @@ export default function PassengerRegister() {
 
   return (
     <div className="register-page">
-      <Navbar brand="Jatrapoth" links={[]} onLogout={() => {}} mobileOpen={false} />
       <main className="register-main">
         <Card className="register-card">
           <h2 className="register-title">Register</h2>

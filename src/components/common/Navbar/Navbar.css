@@ -21,6 +21,22 @@
   gap: 0.5rem;
 }
 
+.navbar-logout {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.navbar-logout:hover {
+  background: var(--color-bg);
+}
+
 .navbar-toggle {
   display: none;
   background: transparent;
