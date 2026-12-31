@@ -1,0 +1,132 @@
+.report-page {
+  min-height: 100vh;
+  background: var(--background, #f5f7fa);
+}
+
+.report-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.report-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem 1.5rem;
+}
+
+.report-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary, #1e293b);
+  font-size: 1.75rem;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.report-select {
+  padding: 0.75rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: var(--radius, 6px);
+  font-size: 1rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.report-input {
+  padding: 0.75rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: var(--radius, 6px);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.report-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.photo-upload {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.photo-upload label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #1e293b);
+  font-size: 0.875rem;
+}
+
+.photo-upload input {
+  padding: 0.5rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: var(--radius, 6px);
+  width: 100%;
+}
+
+.report-error {
+  text-align: center;
+  color: var(--destructive, #ef4444);
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.report-success {
+  text-align: center;
+  color: var(--success, #10b981);
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+.report-photo-upload {
+  margin: 1rem 0;
+}
+
+.photo-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text, #1e293b);
+  font-size: 0.875rem;
+}
+
+.photo-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: var(--radius, 6px);
+}
+
+.photo-preview {
+  margin-top: 0.75rem;
+}
+
+.preview-media {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+  border-radius: var(--radius, 6px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  background: var(--color-bg, #f5f7fa);
+}
+
+.report-footer {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-muted, #64748b);
+}
+
+.report-footer a {
+  color: var(--color-primary, #0f172a);
+  text-decoration: underline;
+}

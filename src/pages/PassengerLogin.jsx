@@ -5,6 +5,7 @@ import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
 import Footer from '../components/common/Footer/Footer.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import './PassengerLogin.css';
 
 const roles = ['Passenger', 'Owner', 'Admin'];
@@ -16,15 +17,14 @@ export default function PassengerLogin() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = async () => {
     setError('');
     setIsLoading(true);
     try {
-      // Mock login - redirect based on role after a brief delay
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await login({ role, username, password });
       setIsLoading(false);
-      // Navigate to appropriate dashboard based on role
       if (role === 'Owner') {
         navigate('/owner');
       } else if (role === 'Admin') {
