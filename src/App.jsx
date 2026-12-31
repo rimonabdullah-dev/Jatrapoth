@@ -5,6 +5,7 @@ import AdminLayout from './layouts/AdminLayout.jsx';
 import PassengerHome from './pages/PassengerHome.jsx';
 import PassengerFareCheck from './pages/PassengerFareCheck.jsx';
 import PassengerRoutes from './pages/PassengerRoutes.jsx';
+import PassengerLogin from './pages/PassengerLogin.jsx';
 import './styles/global.css';
 
 function App() {
@@ -20,7 +21,7 @@ function App() {
           <Route path="track" element={<div className="page-container"><h1>Track (not implemented yet)</h1></div>} />
           <Route path="news" element={<div className="page-container"><h1>News (not implemented yet)</h1></div>} />
           <Route path="profile" element={<div className="page-container"><h1>Profile (not implemented yet)</h1></div>} />
-          <Route path="login" element={<div className="page-container"><h1>Login (not implemented yet)</h1></div>} />
+          <Route path="login" element={<PassengerLogin />} />
         </Route>
         <Route path="/owner/*" element={<OwnerLayout />}>
           <Route index element={<div className="page-container"><h1>Owner Dashboard (not implemented yet)</h1></div>} />
