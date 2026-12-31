@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, startTransition } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn } from 'lucide-react';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
@@ -37,8 +37,11 @@ export default function PassengerLayout() {
 
   const handleLogout = () => {
     setMobileOpen(false);
-    navigate('/passenger');
-    logout();
+    // Same transition as the navigation, so a protected page does not redirect to login first.
+    startTransition(() => {
+      navigate('/passenger');
+      logout();
+    });
   };
 
   return (

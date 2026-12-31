@@ -20,8 +20,7 @@ function readStoredUser() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser);
 
-  const login = async (credentials) => {
-    const session = await authService.login(credentials);
+  const saveSession = (session) => {
     setUser(session);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
@@ -30,6 +29,11 @@ export function AuthProvider({ children }) {
     }
     return session;
   };
+
+  const login = async (credentials) => saveSession(await authService.login(credentials));
+
+  const updateProfile = async (details) =>
+    saveSession(await authService.updateProfile(user.id, details));
 
   const logout = () => {
     setUser(null);
@@ -44,7 +48,7 @@ export function AuthProvider({ children }) {
   const register = (details) => authService.register(details);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, register }}>
+    <AuthContext.Provider value={{ user, login, logout, register, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,0 +1,28 @@
+.news-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--spacing) var(--spacing) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.news-title {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.news-date {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.news-heading {
+  font-size: 1.1rem;
+  margin: 0.25rem 0;
+}
+
+.news-message {
+  margin: 0;
+}

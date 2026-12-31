@@ -18,6 +18,18 @@ export const login = async ({ identifier, password }) => {
   return toSession(found);
 };
 
+export const updateProfile = async (id, { fullName, phone }) => {
+  await delay();
+  const found = users.find((u) => u.id === id);
+  if (!found) throw new Error('Account not found. Please log in again.');
+  if (users.some((u) => u.id !== id && u.phone === phone)) {
+    throw new Error('Another account already uses this phone number.');
+  }
+  found.fullName = fullName;
+  found.phone = phone;
+  return toSession(found);
+};
+
 export const register = async ({ fullName, phone, email, password }) => {
   await delay();
   const exists = users.some(

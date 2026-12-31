@@ -54,7 +54,7 @@ export default function PassengerTrack() {
             <p className="track-meta">{c.bus.name} · {c.bus.route} · {formatDate(c.when)}</p>
 
             {c.status === 'Resolved' ? (
-              <Link to="/passenger/rating" className="track-rate">Rate this bus</Link>
+              <Link to={`/passenger/rating?bus=${c.busId}`} className="track-rate">Rate this bus</Link>
             ) : (
               <ol className="track-steps">
                 {COMPLAINT_STATUSES.map((step, i) => {

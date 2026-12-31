@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Search, MapPin, Megaphone, User } from 'lucide-react';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import Select from '../components/common/Select/Select.jsx';
 import { getFareStops } from '../services/fare.js';
+import { getAnnouncements } from '../services/announcement.js';
 import './PassengerHome.css';
 
 export default function PassengerHome() {
@@ -12,6 +13,10 @@ export default function PassengerHome() {
   const [stops, setStops] = useState([]);
   useEffect(() => {
     getFareStops().then((result) => setStops(result ?? []));
+  }, []);
+  const [latest, setLatest] = useState(null);
+  useEffect(() => {
+    getAnnouncements().then((list) => setLatest(list[0] ?? null));
   }, []);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -68,7 +73,11 @@ export default function PassengerHome() {
           <User size={24} />
           <div>
             <h3>Announcements</h3>
-            <p>Fare chart updated. Sample notice: check the new fare before your next ride.</p>
+            {latest && <p>{latest.title}. {latest.message}</p>}
+            <p className="home-cta-links">
+              <Link to="/passenger/news">Announcements</Link>
+              <Link to="/passenger/profile">My profile</Link>
+            </p>
           </div>
         </Card>
       </section>

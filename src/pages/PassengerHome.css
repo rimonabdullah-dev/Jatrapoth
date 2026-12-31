@@ -112,3 +112,9 @@
 @media (max-width: 480px) {
   .home-hero-title { font-size: 1.5rem; }
 }
+
+.home-cta-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing);
+}

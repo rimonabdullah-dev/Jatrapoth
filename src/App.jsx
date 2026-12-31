@@ -9,6 +9,9 @@ import PassengerLogin from './pages/PassengerLogin.jsx';
 import PassengerRegister from './pages/PassengerRegister.jsx';
 import PassengerReport from './pages/PassengerReport.jsx';
 import PassengerTrack from './pages/PassengerTrack.jsx';
+import PassengerRating from './pages/PassengerRating.jsx';
+import PassengerProfile from './pages/PassengerProfile.jsx';
+import PassengerNews from './pages/PassengerNews.jsx';
 import './styles/global.css';
 
 function App() {
@@ -22,9 +25,9 @@ function App() {
           <Route path="routes" element={<PassengerRoutes />} />
           <Route path="report" element={<PassengerReport />} />
           <Route path="track" element={<PassengerTrack />} />
-          <Route path="news" element={<div className="page-container"><h1>News (not implemented yet)</h1></div>} />
-          <Route path="profile" element={<div className="page-container"><h1>Profile (not implemented yet)</h1></div>} />
-          <Route path="rating" element={<div className="page-container"><h1>Rate this bus (placeholder)</h1></div>} />
+          <Route path="news" element={<PassengerNews />} />
+          <Route path="profile" element={<PassengerProfile />} />
+          <Route path="rating" element={<PassengerRating />} />
         </Route>
         <Route path="/passenger/login" element={<PassengerLogin />} />
         <Route path="/passenger/register" element={<PassengerRegister />} />
