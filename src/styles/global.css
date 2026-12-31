@@ -1,0 +1,34 @@
+:root {
+  --color-primary: #1f6f5f;
+  --color-primary-dark: #165046;
+  --color-bg: #f7f9f8;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+  --color-success: #16a34a;
+  --radius: 8px;
+  --spacing: 16px;
+  --max-width: 1200px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: var(--spacing); }
+
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+}

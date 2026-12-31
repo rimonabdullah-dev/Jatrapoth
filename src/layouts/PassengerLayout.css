@@ -1,0 +1,16 @@
+.passenger-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.passenger-main {
+  flex: 1;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 769px) {
+  .passenger-main {
+    padding-bottom: 0;
+  }
+}
