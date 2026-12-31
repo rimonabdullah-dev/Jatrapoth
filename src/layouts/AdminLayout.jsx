@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { LayoutDashboard, Check, MessageCircle, Users, Route, SlidersHorizontal, Megaphone, FileBarChart } from 'lucide-react';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
+import Navbar from '../components/common/Navbar/Navbar.jsx';
 import Footer from '../components/common/Footer/Footer.jsx';
 import './AdminLayout.css';
 
@@ -16,9 +18,20 @@ const sidebarItems = [
 ];
 
 export default function AdminLayout() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <div className="admin-layout">
       <Sidebar items={sidebarItems} onLogout={() => {}} />
+      <div className="admin-mobile-nav">
+        <Navbar
+          brand="Jatrapoth"
+          links={sidebarItems}
+          onToggleMenu={() => setMobileOpen((v) => !v)}
+          onNavClick={() => setMobileOpen(false)}
+          onLogout={() => {}}
+          mobileOpen={mobileOpen}
+        />
+      </div>
       <div className="admin-main">
         <main className="admin-content">
           <Outlet />

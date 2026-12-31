@@ -34,6 +34,7 @@ export default function PassengerLayout() {
         brand="Jatrapoth"
         links={desktopLinks}
         onToggleMenu={() => setMobileOpen((v) => !v)}
+        onNavClick={() => setMobileOpen(false)}
         mobileOpen={mobileOpen}
       />
       <main className="passenger-main">
