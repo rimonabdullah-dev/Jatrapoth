@@ -17,7 +17,7 @@
   font-size: 2rem;
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: var(--spacing / 2);
+  margin-bottom: 8px;
 }
 
 .home-hero-subtitle {

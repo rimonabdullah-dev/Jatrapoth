@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import PassengerLayout from './layouts/PassengerLayout.jsx';
 import OwnerLayout from './layouts/OwnerLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
+import PassengerHome from './pages/PassengerHome.jsx';
+import PassengerFareCheck from './pages/PassengerFareCheck.jsx';
 import './styles/global.css';
 
 function App() {
@@ -9,9 +11,32 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/passenger" replace />} />
-        <Route path="/passenger/*" element={<PassengerLayout />} />
-        <Route path="/owner/*" element={<OwnerLayout />} />
-        <Route path="/admin/*" element={<AdminLayout />} />
+        <Route path="/passenger/*" element={<PassengerLayout />}>
+          <Route index element={<PassengerHome />} />
+          <Route path="fare" element={<PassengerFareCheck />} />
+          <Route path="routes" element={<div className="page-container"><h1>Routes (not implemented yet)</h1></div>} />
+          <Route path="report" element={<div className="page-container"><h1>Report (not implemented yet)</h1></div>} />
+          <Route path="track" element={<div className="page-container"><h1>Track (not implemented yet)</h1></div>} />
+          <Route path="news" element={<div className="page-container"><h1>News (not implemented yet)</h1></div>} />
+          <Route path="profile" element={<div className="page-container"><h1>Profile (not implemented yet)</h1></div>} />
+          <Route path="login" element={<div className="page-container"><h1>Login (not implemented yet)</h1></div>} />
+        </Route>
+        <Route path="/owner/*" element={<OwnerLayout />}>
+          <Route index element={<div className="page-container"><h1>Owner Dashboard (not implemented yet)</h1></div>} />
+          <Route path="buses" element={<div className="page-container"><h1>My Buses (not implemented yet)</h1></div>} />
+          <Route path="complaints" element={<div className="page-container"><h1>Complaints (not implemented yet)</h1></div>} />
+          <Route path="ratings" element={<div className="page-container"><h1>Ratings (not implemented yet)</h1></div>} />
+        </Route>
+        <Route path="/admin/*" element={<AdminLayout />}>
+          <Route index element={<div className="page-container"><h1>Admin Dashboard (not implemented yet)</h1></div>} />
+          <Route path="approvals" element={<div className="page-container"><h1>Approvals (not implemented yet)</h1></div>} />
+          <Route path="complaints" element={<div className="page-container"><h1>Admin Complaints (not implemented yet)</h1></div>} />
+          <Route path="users" element={<div className="page-container"><h1>Users (not implemented yet)</h1></div>} />
+          <Route path="routes" element={<div className="page-container"><h1>Admin Routes (not implemented yet)</h1></div>} />
+          <Route path="fare-rate" element={<div className="page-container"><h1>Fare Rate (not implemented yet)</h1></div>} />
+          <Route path="announcements" element={<div className="page-container"><h1>Announcements (not implemented yet)</h1></div>} />
+          <Route path="reports" element={<div className="page-container"><h1>Reports (not implemented yet)</h1></div>} />
+        </Route>
         <Route path="*" element={<Navigate to="/passenger" replace />} />
       </Routes>
     </BrowserRouter>

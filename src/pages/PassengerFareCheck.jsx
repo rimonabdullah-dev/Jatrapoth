@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Bus, MessageCircle, Megaphone } from 'lucide-react';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
@@ -9,8 +9,10 @@ import './PassengerFareCheck.css';
 export default function PassengerFareCheck() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
-  const from = searchParams.get('from') || 'Uttara';
-  const to = searchParams.get('to') || 'Farmgate';
+  const fromParam = searchParams.get('from') || 'Uttara';
+  const toParam = searchParams.get('to') || 'Farmgate';
+  const [from, setFrom] = useState(fromParam);
+  const [to, setTo] = useState(toParam);
   const [fare, setFare] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
