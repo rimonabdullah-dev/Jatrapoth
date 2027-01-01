@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate, Navigate } from 'react-router-dom';
 import { LayoutDashboard, MessageCircle, BarChart2, Bus } from 'lucide-react';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
@@ -16,7 +16,7 @@ const sidebarItems = [
 
 export default function OwnerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -24,6 +24,9 @@ export default function OwnerLayout() {
     logout();
     navigate('/passenger/login');
   };
+  // Mock route guard: only a logged-in (approved) owner gets in.
+  if (user?.role !== 'Owner') return <Navigate to="/passenger/login" replace />;
+
   return (
     <div className="owner-layout">
       <Sidebar

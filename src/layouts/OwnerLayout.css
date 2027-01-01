@@ -36,3 +36,29 @@
     width: 100%;
   }
 }
+
+/* Owner sidebar uses the same dark green as the passenger top bar. */
+.owner-layout .sidebar {
+  background: var(--color-primary);
+  border-right: 0;
+}
+
+.owner-layout .sidebar-brand,
+.owner-layout .sidebar-link {
+  color: #fff;
+}
+
+.owner-layout .sidebar-brand,
+.owner-layout .sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.owner-layout .sidebar-link:hover,
+.owner-layout .sidebar-link--active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-accent);
+}
+
+.owner-content {
+  min-width: 0;
+}

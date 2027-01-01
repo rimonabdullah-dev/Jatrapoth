@@ -6,7 +6,10 @@ const users = [...SAMPLE_USERS];
 const delay = () => new Promise((resolve) => setTimeout(resolve, 300));
 
 // Never hand the password back to the UI.
-const toSession = ({ id, role, fullName, phone, email }) => ({ id, role, fullName, phone, email });
+const toSession = ({ id, role, fullName, phone, email, companyName }) => ({ id, role, fullName, phone, email, companyName });
+
+const isTaken = (phone, email) =>
+  users.some((u) => u.phone === phone || u.email.toLowerCase() === email.toLowerCase());
 
 export const login = async ({ identifier, password }) => {
   await delay();
@@ -15,6 +18,9 @@ export const login = async ({ identifier, password }) => {
     (u) => (u.email.toLowerCase() === id || u.phone === id) && u.password === password,
   );
   if (!found) throw new Error('Wrong phone/email or password.');
+  if (found.status === 'Pending') {
+    throw new Error('Your owner account is waiting for admin approval.');
+  }
   return toSession(found);
 };
 
@@ -32,11 +38,15 @@ export const updateProfile = async (id, { fullName, phone }) => {
 
 export const register = async ({ fullName, phone, email, password }) => {
   await delay();
-  const exists = users.some(
-    (u) => u.phone === phone || u.email.toLowerCase() === email.toLowerCase(),
-  );
-  if (exists) throw new Error('An account with this phone or email already exists.');
+  if (isTaken(phone, email)) throw new Error('An account with this phone or email already exists.');
   const user = { id: `u-${Date.now()}`, role: 'Passenger', fullName, phone, email, password };
   users.push(user);
   return toSession(user);
+};
+
+// New owners cannot log in until an admin approves them.
+export const registerOwner = async ({ fullName, companyName, phone, email, password }) => {
+  await delay();
+  if (isTaken(phone, email)) throw new Error('An account with this phone or email already exists.');
+  users.push({ id: `u-${Date.now()}`, role: 'Owner', status: 'Pending', fullName, companyName, phone, email, password });
 };

@@ -1,0 +1,120 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import Card from '../components/common/Card/Card.jsx';
+import Badge from '../components/common/Badge/Badge.jsx';
+import Input from '../components/common/Input/Input.jsx';
+import Button from '../components/common/Button/Button.jsx';
+import ConfirmationDialog from '../components/common/ConfirmationDialog/ConfirmationDialog.jsx';
+import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
+import { useAuth } from '../hooks/useAuth.js';
+import { getOwnerBuses, addBus, decommissionBus } from '../services/bus.js';
+import { BUS_ROUTES } from '../data/buses.js';
+import './OwnerPages.css';
+
+const empty = { name: '', registration: '', route: BUS_ROUTES[0] };
+
+export default function OwnerBuses() {
+  const { user } = useAuth();
+  const [buses, setBuses] = useState(null);
+  const [values, setValues] = useState(empty);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [toRemove, setToRemove] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getOwnerBuses(user.id).then((list) => {
+      if (!cancelled) setBuses(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user.id]);
+
+  const field = (name) => ({
+    value: values[name],
+    onChange: (e) => {
+      setValues((v) => ({ ...v, [name]: e.target.value }));
+      setMessage('');
+    },
+  });
+
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    const details = { ...values, name: values.name.trim(), registration: values.registration.trim() };
+    if (!details.name || !details.registration) {
+      setError('Bus name and registration number are required.');
+      return;
+    }
+    try {
+      await addBus(user.id, details);
+      setBuses(await getOwnerBuses(user.id));
+      setValues(empty);
+      setError('');
+      setMessage('Bus sent for approval.');
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDecommission = async () => {
+    const bus = toRemove;
+    setToRemove(null);
+    await decommissionBus(user.id, bus.id);
+    setBuses(await getOwnerBuses(user.id));
+    setMessage(`${bus.registration} was decommissioned.`);
+  };
+
+  if (!buses) return <LoadingIndicator />;
+
+  return (
+    <div className="owner-page">
+      <h1 className="owner-title">My buses</h1>
+      {message && <p className="owner-success" role="status">{message}</p>}
+      {buses.length === 0 && <p className="owner-muted">No buses yet.</p>}
+
+      {buses.map((bus) => (
+        <Card key={bus.id} className="owner-bus">
+          <div>
+            <h2 className="owner-subtitle">{bus.registration}</h2>
+            <Badge variant={bus.status === 'Approved' ? 'success' : 'warning'}>
+              {bus.status === 'Approved' ? 'Approved' : 'Waiting for approval'}
+            </Badge>
+          </div>
+          {bus.status === 'Approved' && (
+            <div className="owner-bus-side">
+              <span className="owner-muted">Route {bus.route}</span>
+              <Link to={`/owner/buses/${bus.id}/edit`} className="btn btn--secondary">Edit</Link>
+              <Button variant="danger" onClick={() => setToRemove(bus)}>Decommission</Button>
+            </div>
+          )}
+        </Card>
+      ))}
+
+      <Card>
+        <h2 className="owner-subtitle">Add a bus</h2>
+        <form className="owner-form" onSubmit={handleAdd} noValidate>
+          <Input id="bus-name" label="Bus name" {...field('name')} />
+          <Input id="bus-registration" label="Registration number" {...field('registration')} />
+          <div className="input-group">
+            <label htmlFor="bus-route" className="input-label">Route</label>
+            <select id="bus-route" className="select" {...field('route')}>
+              {BUS_ROUTES.map((r) => <option key={r} value={r}>{r}</option>)}
+            </select>
+          </div>
+          {error && <p className="owner-error" role="alert">{error}</p>}
+          <Button type="submit">Submit for approval</Button>
+        </form>
+      </Card>
+
+      <ConfirmationDialog
+        isOpen={Boolean(toRemove)}
+        title="Decommission bus?"
+        message={`${toRemove?.registration} will be removed from your active buses.`}
+        confirmLabel="Decommission"
+        onConfirm={handleDecommission}
+        onCancel={() => setToRemove(null)}
+      />
+    </div>
+  );
+}

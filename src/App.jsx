@@ -12,6 +12,9 @@ import PassengerTrack from './pages/PassengerTrack.jsx';
 import PassengerRating from './pages/PassengerRating.jsx';
 import PassengerProfile from './pages/PassengerProfile.jsx';
 import PassengerNews from './pages/PassengerNews.jsx';
+import OwnerRegister from './pages/OwnerRegister.jsx';
+import OwnerDashboard from './pages/OwnerDashboard.jsx';
+import OwnerBuses from './pages/OwnerBuses.jsx';
 import './styles/global.css';
 
 function App() {
@@ -32,12 +35,14 @@ function App() {
         </Route>
         <Route path="/passenger/login" element={<PassengerLogin />} />
         <Route path="/passenger/register" element={<PassengerRegister />} />
-        <Route path="/owner/register" element={<div className="page-container"><h1>Owner registration (not implemented yet)</h1></div>} />
+        <Route path="/owner/register" element={<OwnerRegister />} />
         <Route path="/owner/*" element={<OwnerLayout />}>
-          <Route index element={<div className="page-container"><h1>Owner Dashboard (not implemented yet)</h1></div>} />
-          <Route path="buses" element={<div className="page-container"><h1>My Buses (not implemented yet)</h1></div>} />
+          <Route index element={<OwnerDashboard />} />
+          <Route path="buses" element={<OwnerBuses />} />
+          <Route path="buses/:busId/edit" element={<div className="page-container"><h1>Edit bus (not implemented yet)</h1></div>} />
           <Route path="complaints" element={<div className="page-container"><h1>Complaints (not implemented yet)</h1></div>} />
           <Route path="ratings" element={<div className="page-container"><h1>Ratings (not implemented yet)</h1></div>} />
+          <Route path="*" element={<Navigate to="/owner" replace />} />
         </Route>
         <Route path="/admin/*" element={<AdminLayout />}>
           <Route index element={<div className="page-container"><h1>Admin Dashboard (not implemented yet)</h1></div>} />

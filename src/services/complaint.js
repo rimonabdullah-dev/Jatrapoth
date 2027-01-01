@@ -1,16 +1,21 @@
 import { SAMPLE_COMPLAINTS } from '../data/complaints.js';
-import { SAMPLE_BUSES } from '../data/buses.js';
+import { findBus, getAllOwnerBuses } from './bus.js';
 
 // In-memory complaint store (mock). Lost on page refresh.
 const complaints = [...SAMPLE_COMPLAINTS];
 
 const withBus = (complaint) => ({
   ...complaint,
-  bus: SAMPLE_BUSES.find((b) => b.id === complaint.busId),
+  bus: findBus(complaint.busId),
 });
 
 export const getComplaints = async (passengerId) =>
   complaints.filter((c) => c.passengerId === passengerId).map(withBus);
+
+export const getOwnerComplaints = async (ownerId) => {
+  const busIds = (await getAllOwnerBuses(ownerId)).map((b) => b.id);
+  return complaints.filter((c) => busIds.includes(c.busId)).map(withBus);
+};
 
 export const addComplaint = async ({ passengerId, busId, type, when, details, evidence }) => {
   const complaint = {

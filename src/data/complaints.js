@@ -5,6 +5,16 @@ export const COMPLAINT_STATUSES = ['Pending', 'Reviewed', 'Resolved'];
 
 export const SAMPLE_COMPLAINTS = [
   {
+    id: 'cmp-3',
+    passengerId: 'u-x', // another passenger
+    busId: 'bus-2',
+    type: 'Harassment',
+    when: '2026-12-23T18:00',
+    details: 'Sample complaint: a passenger was spoken to rudely.',
+    evidence: null,
+    status: 'Reviewed',
+  },
+  {
     id: 'cmp-1',
     passengerId: 'u-1',
     busId: 'bus-1',

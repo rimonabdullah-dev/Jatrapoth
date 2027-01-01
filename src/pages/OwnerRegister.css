@@ -1,0 +1,13 @@
+/* The phone design also shows the headline on this screen. */
+@media (max-width: 768px) {
+  .owner-register .auth-headline {
+    display: block;
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  .owner-register .auth-tagline {
+    color: var(--color-muted);
+    margin: 0;
+  }
+}
