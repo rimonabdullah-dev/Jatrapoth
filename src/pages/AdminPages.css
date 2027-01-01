@@ -1,10 +1,10 @@
 .admin-page {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing);
-  max-width: 1100px;
-  margin: 0 auto;
+  gap: 22px;
   width: 100%;
+  max-width: 1008px;
+  margin: 0 auto;
 }
 
 .admin-title {
@@ -12,21 +12,64 @@
   margin: 0;
 }
 
-.admin-subtitle {
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem;
+.admin-section {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.admin-heading {
+  font-size: 1.35rem;
+  margin: 0;
 }
 
 .admin-muted {
+  display: block;
   color: var(--color-muted);
   font-size: 0.875rem;
   margin: 0;
 }
 
+.admin-success {
+  color: var(--color-success);
+  margin: 0;
+}
+
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+/* Dashboard */
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.admin-stat--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #fff;
+}
+
+.admin-stat--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #1b2824;
+}
+
+.admin-stat-label {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.admin-stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
 }
 
 .admin-table-wrap {
@@ -42,36 +85,81 @@
 
 .admin-table th,
 .admin-table td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.85rem 0.75rem 0.85rem 0;
   border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
 
-.admin-table thead th {
-  background: var(--color-surface);
+.admin-table th:last-child,
+.admin-table td:last-child {
+  padding-right: 0;
+}
+
+.admin-table th {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
-.admin-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: var(--spacing);
+.admin-status--pending { background: #f9e8e1; color: var(--color-danger); }
+.admin-status--reviewed { background: #fdf0cf; color: #7a5500; }
+.admin-status--resolved { background: #e5f1ec; color: var(--color-primary); }
+
+/* Buttons, coloured as in the design */
+.admin-page .admin-btn {
+  min-height: 46px;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-weight: 700;
 }
 
-.admin-note {
-  margin-top: var(--spacing);
+.admin-page .btn.admin-btn.admin-btn--green { background: var(--color-primary); color: #fff; }
+.admin-page .btn.admin-btn.admin-btn--amber { background: var(--color-accent); color: #1b2824; }
+.admin-page .btn.admin-btn.admin-btn--red { background: var(--color-danger); color: #fff; }
+.admin-page .btn.admin-btn.admin-btn--outline { background: #fff; color: var(--color-primary); border-color: var(--color-primary); }
+.admin-page .btn.admin-btn.admin-btn--reject { background: #fff; color: var(--color-danger); border-color: var(--color-danger); }
+
+/* Approvals */
+.admin-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 22px;
 }
 
-.admin-stat-value {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin: 0;
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
+.admin-row-text {
+  min-width: 0;
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+/* Complaints */
 .admin-complaints {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -85,15 +173,13 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .admin-complaint-item {
-  display: flex;
-  flex-direction: column;
   width: 100%;
   text-align: left;
-  padding: 18px;
+  padding: 17px;
   background: var(--color-surface);
   border: 2px solid var(--color-border);
   border-radius: 20px;
@@ -104,40 +190,26 @@
   border-color: var(--color-primary);
 }
 
-.admin-detail-head {
+.admin-detail .admin-details {
+  margin: 14px 0;
+}
+
+.admin-evidence-row {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing);
+  gap: 17px;
+  margin-bottom: var(--spacing);
 }
-
-.admin-detail-head .admin-heading {
-  margin: 0;
-}
-
-.admin-heading {
-  font-size: 1.35rem;
-  margin: 0 0 0.75rem;
-}
-
-.admin-status {
-  padding: 6px 14px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.admin-status--pending { background: #f9e8e1; color: var(--color-danger); }
-.admin-status--reviewed { background: #fdf0cf; color: #7a5500; }
-.admin-status--resolved { background: #e5f1ec; color: var(--color-primary); }
 
 .admin-evidence {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 270px;
-  margin-bottom: var(--spacing);
-  padding: var(--spacing);
+  width: 233px;
+  max-width: 100%;
+  min-height: 133px;
+  padding: 8px;
   text-align: center;
   color: var(--color-primary);
   background: #e8f1ec;
@@ -151,17 +223,73 @@
   max-height: 320px;
 }
 
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--spacing);
+}
+
+.admin-page .admin-warn {
+  margin-left: auto;
+}
+
 @media (max-width: 768px) {
   .admin-complaints {
     grid-template-columns: 1fr;
   }
+
   .admin-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Phone design: Approve and Reject sit under the text. */
+  .admin-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-table {
+    font-size: 0.75rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding-right: 4px;
+  }
+
+  .admin-table .admin-status {
+    padding: 4px 7px;
+    font-size: 0.75rem;
   }
 }
 
-@media (max-width: 480px) {
-  .admin-stats {
-    grid-template-columns: 1fr;
+/* Very small phones: the five-column table becomes stacked rows. */
+@media (max-width: 374px) {
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .admin-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-table td {
+    border: 0;
+    padding: 0;
+  }
+
+  .admin-table td:first-child {
+    width: 100%;
+    font-weight: 700;
   }
 }

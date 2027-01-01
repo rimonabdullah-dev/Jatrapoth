@@ -3,84 +3,64 @@ import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import Textarea from '../components/common/Textarea/Textarea.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
-import { getAllComplaints, markEvidenceVerified, updateResolutionNote, updateComplaintStatus } from '../services/complaint.js';
-import { findBus } from '../services/bus.js';
+import { getAllComplaints, markEvidenceVerified, markOwnerWarned, updateResolutionNote, updateComplaintStatus } from '../services/complaint.js';
 import { addWarning } from '../services/owner.js';
+import { shortDate } from '../utils/format.js';
 import './AdminPages.css';
-
-const formatDate = (when) =>
-  new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function AdminComplaints() {
   const [complaints, setComplaints] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
-  const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
 
-    useEffect(() => {
+  useEffect(() => {
     let cancelled = false;
     getAllComplaints().then((list) => {
-      if (cancelled) return;
-      setComplaints(list);
-      if (list.length) {
-        const first = list[0];
-        setSelectedId((prev) => prev ?? first.id);
-        setNote(first.resolutionNote || '');
-      }
+      if (!cancelled) setComplaints(list);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const handleSelect = (id) => {
-    setSelectedId(id);
-    const sel = complaints.find((c) => c.id === id);
-    if (sel) setNote(sel.resolutionNote || '');
-  };
 
   if (!complaints) return <LoadingIndicator />;
 
   const selected = complaints.find((c) => c.id === selectedId) ?? complaints[0];
 
-  const handleVerifyEvidence = async () => {
-    if (!selected) return;
+  const run = async (action, done = '') => {
     setBusy(true);
-    await markEvidenceVerified(selected.id);
+    await action();
     setComplaints(await getAllComplaints());
+    setMessage(done);
     setBusy(false);
   };
 
-  const handleStatus = async (status) => {
-    if (!selected) return;
-    setBusy(true);
-    await updateComplaintStatus(selected.id, status);
-    setComplaints(await getAllComplaints());
-    setBusy(false);
+  // The note is kept as it is typed (the design has no separate save button).
+  const changeNote = async (e) => {
+    const note = e.target.value;
+    setMessage('');
+    setComplaints((list) => list.map((c) => (c.id === selected.id ? { ...c, resolutionNote: note } : c)));
+    await updateResolutionNote(selected.id, note);
   };
 
-  const handleSaveNote = async () => {
-    if (!selected) return;
-    setBusy(true);
-    await updateResolutionNote(selected.id, note.trim());
-    setComplaints(await getAllComplaints());
-    setBusy(false);
-  };
-
-  const handleWarn = async () => {
-    if (!selected) return;
-    const bus = findBus(selected.busId);
-    if (!bus) return;
-    setBusy(true);
-    await addWarning({ ownerId: bus.ownerId, message: `Warning regarding complaint ${selected.id} on ${bus.registration}.` });
-    setBusy(false);
-  };
+  const warnOwner = () =>
+    run(async () => {
+      const when = shortDate(selected.when);
+      await addWarning({
+        ownerId: selected.bus.ownerId,
+        message: `${selected.type} complaint on ${selected.bus.registration} (${when}). Please take action.`,
+      });
+      await markOwnerWarned(selected.id);
+    }, `Warning sent to the owner of ${selected.bus.registration}.`);
 
   return (
     <div className="admin-page">
       <h1 className="admin-title">Complaints</h1>
 
-      {complaints.length === 0 && <p className="admin-muted">No complaints yet.</p>}
+      {!selected && <p className="admin-muted">No complaints yet.</p>}
 
-      {complaints.length > 0 && (
+      {selected && (
         <div className="admin-complaints">
           <ul className="admin-complaint-list">
             {complaints.map((c) => (
@@ -88,52 +68,66 @@ export default function AdminComplaints() {
                 <button
                   type="button"
                   className="admin-complaint-item"
-                  aria-pressed={c.id === selected?.id}
-                  onClick={() => handleSelect(c.id)}
+                  aria-pressed={c.id === selected.id}
+                  onClick={() => {
+                    setSelectedId(c.id);
+                    setMessage('');
+                  }}
                 >
                   <strong>{c.type}</strong>
-                  <span className="admin-muted">{c.bus?.registration || '—'} · {formatDate(c.when)} · {c.status}</span>
+                  <span className="admin-muted">{c.bus.route || 'No route'} · {shortDate(c.when)} · {c.status}</span>
                 </button>
               </li>
             ))}
           </ul>
 
-          {selected && (
-            <Card className="admin-detail">
-              <div className="admin-detail-head">
-                <h2 className="admin-heading">{selected.type}</h2>
-                <span className={`admin-status admin-status--${selected.status.toLowerCase()}`}>{selected.status}</span>
-              </div>
-              <p className="admin-muted">{selected.bus?.name} · {selected.bus?.registration} · route {selected.bus?.route || 'no route yet'} · {formatDate(selected.when)}</p>
-              <p><strong>Passenger:</strong> {selected.passengerId}</p>
-              <p>{selected.details}</p>
+          <Card className="admin-detail">
+            <div className="admin-head">
+              <h2 className="admin-heading">{selected.type}</h2>
+              <span className={`admin-status admin-status--${selected.status.toLowerCase()}`}>{selected.status}</span>
+            </div>
+            <p className="admin-muted">{selected.bus.name} · {selected.bus.registration} · by {selected.passengerName}</p>
+            <p className="admin-details">{selected.details}</p>
 
+            <div className="admin-evidence-row">
               <div className="admin-evidence">
                 {!selected.evidence && <span>No photo or video attached</span>}
                 {selected.evidence?.type.startsWith('video/') && <video controls src={selected.evidence.url} />}
-                {selected.evidence?.type.startsWith('image/') && <img src={selected.evidence.url} alt="Evidence" />}
+                {selected.evidence?.type.startsWith('image/') && <img src={selected.evidence.url} alt="Passenger's evidence" />}
               </div>
+              <Button
+                className="admin-btn admin-btn--outline"
+                disabled={busy || !selected.evidence || selected.evidenceVerified}
+                onClick={() => run(() => markEvidenceVerified(selected.id))}
+              >
+                {selected.evidenceVerified ? 'Evidence verified' : 'Mark evidence verified'}
+              </Button>
+            </div>
 
-              <div className="admin-actions">
-                <Button size="sm" onClick={handleVerifyEvidence} disabled={busy || !selected.evidence || selected.evidenceVerified}>
-                  {selected.evidenceVerified ? 'Evidence verified' : 'Mark evidence verified'}
-                </Button>
-                <Button size="sm" onClick={() => handleStatus('Reviewed')} disabled={busy || selected.status === 'Reviewed'}>Mark reviewed</Button>
-                <Button size="sm" onClick={() => handleStatus('Resolved')} disabled={busy || selected.status === 'Resolved'}>Resolve</Button>
-                <Button size="sm" variant="danger" onClick={handleWarn} disabled={busy}>Warn owner</Button>
-              </div>
+            <Textarea id="note" label="Resolution note" rows={3} value={selected.resolutionNote ?? ''} onChange={changeNote} />
 
-              <div className="admin-note">
-                <Textarea
-                  id="note"
-                  label="Resolution note (admin only)"
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                />
-                <Button size="sm" onClick={handleSaveNote} disabled={busy}>Save note</Button>
-              </div>
-            </Card>
-          )}
+            {message && <p className="admin-success" role="status">{message}</p>}
+
+            <div className="admin-actions">
+              <Button
+                className="admin-btn admin-btn--amber"
+                disabled={busy || selected.status !== 'Pending'}
+                onClick={() => run(() => updateComplaintStatus(selected.id, 'Reviewed'), 'Marked as reviewed.')}
+              >
+                Mark reviewed
+              </Button>
+              <Button
+                className="admin-btn admin-btn--green"
+                disabled={busy || selected.status === 'Resolved'}
+                onClick={() => run(() => updateComplaintStatus(selected.id, 'Resolved'), 'Complaint resolved.')}
+              >
+                Resolve
+              </Button>
+              <Button className="admin-btn admin-btn--red admin-warn" disabled={busy || selected.ownerWarned} onClick={warnOwner}>
+                {selected.ownerWarned ? 'Owner warned' : 'Warn owner'}
+              </Button>
+            </div>
+          </Card>
         </div>
       )}
     </div>

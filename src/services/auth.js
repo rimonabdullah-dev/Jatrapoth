@@ -1,4 +1,5 @@
 import { SAMPLE_USERS } from '../data/users.js';
+import { today } from '../utils/format.js';
 
 // Mock auth. Newly registered accounts live in memory and are lost on refresh.
 const users = [...SAMPLE_USERS];
@@ -27,7 +28,12 @@ export const login = async ({ identifier, password }) => {
   return toSession(found);
 };
 
-export const getPendingOwners = async () => users.filter((u) => u.role === 'Owner' && u.status === 'Pending');
+export const getPendingOwners = async () =>
+  users
+    .filter((u) => u.role === 'Owner' && u.status === 'Pending')
+    .sort((a, b) => (b.registeredAt || '').localeCompare(a.registeredAt || ''));
+
+export const getUserName = (id) => users.find((u) => u.id === id)?.fullName ?? 'Unknown passenger';
 
 export const approveOwner = async (id) => {
   await delay();
@@ -67,5 +73,5 @@ export const register = async ({ fullName, phone, email, password }) => {
 export const registerOwner = async ({ fullName, companyName, phone, email, password }) => {
   await delay();
   if (isTaken(phone, email)) throw new Error('An account with this phone or email already exists.');
-  users.push({ id: `u-${Date.now()}`, role: 'Owner', status: 'Pending', fullName, companyName, phone, email, password });
+  users.push({ id: `u-${Date.now()}`, role: 'Owner', status: 'Pending', registeredAt: today(), fullName, companyName, phone, email, password });
 };

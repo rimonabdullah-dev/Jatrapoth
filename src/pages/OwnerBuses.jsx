@@ -13,6 +13,13 @@ import './OwnerPages.css';
 
 const empty = { name: '', registration: '', route: BUS_ROUTES[0] };
 
+const STATUS_BADGE = {
+  Approved: { variant: 'success', label: 'Approved' },
+  Pending: { variant: 'warning', label: 'Waiting for approval' },
+  Rejected: { variant: 'danger', label: 'Rejected' },
+  Decommissioned: { variant: 'warning', label: 'Decommissioned' },
+};
+
 export default function OwnerBuses() {
   const { user } = useAuth();
   const [buses, setBuses] = useState(null);
@@ -78,13 +85,11 @@ export default function OwnerBuses() {
         <Card key={bus.id} className="owner-bus">
           <div>
             <h2 className="owner-subtitle">{bus.registration}</h2>
-            <Badge variant={bus.status === 'Approved' ? 'success' : 'warning'}>
-              {bus.status === 'Approved' ? 'Approved' : 'Waiting for approval'}
-            </Badge>
+            <Badge variant={STATUS_BADGE[bus.status].variant}>{STATUS_BADGE[bus.status].label}</Badge>
           </div>
           {bus.status === 'Approved' && (
             <div className="owner-bus-side">
-              <span className="owner-muted">Route {bus.route}</span>
+              <span className="owner-muted">{bus.route ? `Route ${bus.route}` : 'No route yet'}</span>
               <Link to={`/owner/buses/${bus.id}/edit`} className="btn btn--secondary">Edit</Link>
               <Button variant="danger" onClick={() => setToRemove(bus)}>Decommission</Button>
             </div>

@@ -5,10 +5,8 @@ import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndic
 import { getAllComplaints } from '../services/complaint.js';
 import { getAllBuses } from '../services/bus.js';
 import { getAllPassengers, getPendingOwners } from '../services/auth.js';
+import { shortDate } from '../utils/format.js';
 import './AdminPages.css';
-
-const formatDate = (date) =>
-  new Date(`${date}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -29,7 +27,7 @@ export default function AdminDashboard() {
         activeBuses: buses.filter((b) => b.status === 'Approved').length,
         passengers: passengers.length,
       });
-      setLatest(complaints.sort((a, b) => b.when.localeCompare(a.when)).slice(0, 5));
+      setLatest(complaints.slice(0, 5));
     });
     return () => {
       cancelled = true;
@@ -39,27 +37,27 @@ export default function AdminDashboard() {
   if (!stats) return <LoadingIndicator />;
 
   const cards = [
-    { label: 'Pending complaints', value: stats.pendingComplaints },
-    { label: 'Waiting for approval', value: stats.waitingForApproval },
+    { label: 'Pending complaints', value: stats.pendingComplaints, tone: 'danger' },
+    { label: 'Waiting for approval', value: stats.waitingForApproval, tone: 'accent' },
     { label: 'Active buses', value: stats.activeBuses },
     { label: 'Passengers', value: stats.passengers },
   ];
 
   return (
     <div className="admin-page">
-      <h1 className="admin-title">Admin Dashboard</h1>
+      <h1 className="admin-title">Dashboard</h1>
 
       <div className="admin-stats">
         {cards.map((c) => (
-          <Card key={c.label}>
-            <p className="admin-muted">{c.label}</p>
+          <Card key={c.label} className={c.tone ? `admin-stat admin-stat--${c.tone}` : 'admin-stat'}>
+            <p className="admin-stat-label">{c.label}</p>
             <p className="admin-stat-value">{c.value}</p>
           </Card>
         ))}
       </div>
 
       <Card>
-        <div className="admin-detail-head">
+        <div className="admin-head">
           <h2 className="admin-heading">Latest complaints</h2>
           <Link to="/admin/complaints">See all</Link>
         </div>
@@ -82,7 +80,7 @@ export default function AdminDashboard() {
                     <td>{c.type}</td>
                     <td>{c.bus.name}</td>
                     <td>{c.bus.route || 'No route yet'}</td>
-                    <td>{formatDate(c.when)}</td>
+                    <td>{shortDate(c.when)}</td>
                     <td><span className={`admin-status admin-status--${c.status.toLowerCase()}`}>{c.status}</span></td>
                   </tr>
                 ))}

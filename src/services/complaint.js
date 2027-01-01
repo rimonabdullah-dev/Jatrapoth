@@ -1,5 +1,6 @@
 import { SAMPLE_COMPLAINTS } from '../data/complaints.js';
 import { findBus, getAllOwnerBuses } from './bus.js';
+import { getUserName } from './auth.js';
 
 // In-memory complaint store (mock). Lost on page refresh.
 const complaints = [...SAMPLE_COMPLAINTS];
@@ -32,7 +33,16 @@ export const addComplaint = async ({ passengerId, busId, type, when, details, ev
   return withBus(complaint);
 };
 
-export const getAllComplaints = async () => complaints.map(withBus);
+// Admin view: newest first, with the passenger's name.
+export const getAllComplaints = async () =>
+  complaints
+    .map((c) => ({ ...withBus(c), passengerName: getUserName(c.passengerId) }))
+    .sort((a, b) => b.when.localeCompare(a.when));
+
+export const markOwnerWarned = async (id) => {
+  const complaint = complaints.find((c) => c.id === id);
+  if (complaint) complaint.ownerWarned = true;
+};
 
 export const markEvidenceVerified = async (id) => {
   const complaint = complaints.find((c) => c.id === id);

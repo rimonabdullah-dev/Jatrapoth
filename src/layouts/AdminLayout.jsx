@@ -1,54 +1,55 @@
-import { useState } from 'react';
-import { Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Check, MessageCircle, Users, Route, SlidersHorizontal, Megaphone, FileBarChart } from 'lucide-react';
+import { Outlet, useNavigate, Navigate, NavLink } from 'react-router-dom';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
-import Navbar from '../components/common/Navbar/Navbar.jsx';
-import Footer from '../components/common/Footer/Footer.jsx';
 import { useAuth } from '../hooks/useAuth.js';
-import './AdminLayout.css';
+// The design gives the admin panel the same sidebar and phone header as the owner panel.
+import './OwnerLayout.css';
 
-const sidebarItems = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/admin/approvals', label: 'Approvals', icon: Check },
-  { to: '/admin/complaints', label: 'Complaints', icon: MessageCircle },
-  { to: '/admin/users', label: 'Users', icon: Users },
-  { to: '/admin/routes', label: 'Routes', icon: Route },
-  { to: '/admin/fare-rate', label: 'Fare rate', icon: SlidersHorizontal },
-  { to: '/admin/announcements', label: 'Announcements', icon: Megaphone },
-  { to: '/admin/reports', label: 'Reports', icon: FileBarChart },
+const links = [
+  { to: '/admin', label: 'Dashboard' },
+  { to: '/admin/approvals', label: 'Approvals' },
+  { to: '/admin/complaints', label: 'Complaints' },
+  { to: '/admin/users', label: 'Users' },
+  { to: '/admin/routes', label: 'Routes' },
+  { to: '/admin/fare-rate', label: 'Fare rate' },
+  { to: '/admin/announcements', label: 'Announcements' },
+  { to: '/admin/reports', label: 'Reports' },
 ];
 
+const brand = <>Jatra<span className="owner-brand-accent">poth</span></>;
+
 export default function AdminLayout() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  if (user?.role !== 'Admin') return <Navigate to="/passenger/login" replace />;
-
   const handleLogout = () => {
-    setMobileOpen(false);
     logout();
     navigate('/passenger/login');
   };
+
+  // Mock route guard: only the admin gets in.
+  if (user?.role !== 'Admin') return <Navigate to="/passenger/login" replace />;
+
   return (
-    <div className="admin-layout">
-      <Sidebar items={sidebarItems} onLogout={handleLogout} />
-      <div className="admin-mobile-nav">
-        <Navbar
-          brand="Jatrapoth"
-          links={sidebarItems}
-          onToggleMenu={() => setMobileOpen((v) => !v)}
-          onNavClick={() => setMobileOpen(false)}
-          onLogout={handleLogout}
-          mobileOpen={mobileOpen}
-        />
-      </div>
-      <div className="admin-main">
-        <main className="admin-content">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+    <div className="owner-layout">
+      <Sidebar items={links} onLogout={handleLogout} brand={brand} />
+
+      <header className="owner-topnav">
+        <div className="owner-topnav-brand">{brand}</div>
+        <nav>
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === '/admin'} className={({ isActive }) => (isActive ? 'owner-toplink owner-toplink--active' : 'owner-toplink')}>
+              {l.label}
+            </NavLink>
+          ))}
+          <button type="button" className="owner-toplink owner-toplink--logout" onClick={handleLogout}>
+            Log out
+          </button>
+        </nav>
+      </header>
+
+      <main className="owner-content">
+        <Outlet />
+      </main>
     </div>
   );
 }

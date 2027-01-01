@@ -3,6 +3,7 @@ import { getAllOwnerBuses } from './bus.js';
 import { getOwnerComplaints } from './complaint.js';
 import { getRatingsForBuses } from './rating.js';
 import { getAnnouncements } from './announcement.js';
+import { today } from '../utils/format.js';
 
 const average = (numbers) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
@@ -42,7 +43,7 @@ export const addWarning = async ({ ownerId, message }) => {
   warnings.push({
     id: `warn-${Date.now()}`,
     ownerId,
-    date: new Date().toISOString().split('T')[0],
+    date: today(),
     message,
   });
 };

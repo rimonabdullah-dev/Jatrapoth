@@ -3,8 +3,8 @@ import { SAMPLE_BUSES } from '../data/buses.js';
 // In-memory bus store (mock). Changes are lost on page refresh.
 const buses = SAMPLE_BUSES.map((b) => ({ ...b }));
 
-// Passengers only see approved buses.
-export const getBuses = async () => buses.filter((b) => b.status === 'Approved');
+// Passengers only see approved buses that have a route.
+export const getBuses = async () => buses.filter((b) => b.status === 'Approved' && b.route);
 
 export const findBus = (id) => buses.find((b) => b.id === id);
 

@@ -70,6 +70,7 @@ export default function OwnerEditBus() {
           <div className="input-group">
             <label htmlFor="bus-route" className="input-label">Route</label>
             <select id="bus-route" className="select" {...field('route')}>
+              {!values.route && <option value="">No route yet</option>}
               {BUS_ROUTES.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
