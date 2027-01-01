@@ -18,6 +18,9 @@ import OwnerBuses from './pages/OwnerBuses.jsx';
 import OwnerEditBus from './pages/OwnerEditBus.jsx';
 import OwnerComplaints from './pages/OwnerComplaints.jsx';
 import OwnerRatings from './pages/OwnerRatings.jsx';
+import AdminDashboard from './pages/AdminDashboard.jsx';
+import AdminApprovals from './pages/AdminApprovals.jsx';
+import AdminComplaints from './pages/AdminComplaints.jsx';
 import './styles/global.css';
 
 function App() {
@@ -48,9 +51,9 @@ function App() {
           <Route path="*" element={<Navigate to="/owner" replace />} />
         </Route>
         <Route path="/admin/*" element={<AdminLayout />}>
-          <Route index element={<div className="page-container"><h1>Admin Dashboard (not implemented yet)</h1></div>} />
-          <Route path="approvals" element={<div className="page-container"><h1>Approvals (not implemented yet)</h1></div>} />
-          <Route path="complaints" element={<div className="page-container"><h1>Admin Complaints (not implemented yet)</h1></div>} />
+          <Route index element={<AdminDashboard />} />
+          <Route path="approvals" element={<AdminApprovals />} />
+          <Route path="complaints" element={<AdminComplaints />} />
           <Route path="users" element={<div className="page-container"><h1>Users (not implemented yet)</h1></div>} />
           <Route path="routes" element={<div className="page-container"><h1>Admin Routes (not implemented yet)</h1></div>} />
           <Route path="fare-rate" element={<div className="page-container"><h1>Fare Rate (not implemented yet)</h1></div>} />

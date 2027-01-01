@@ -30,6 +30,20 @@ export const decommissionBus = async (ownerId, busId) => {
   bus.status = 'Decommissioned';
 };
 
+export const getPendingBuses = async () => buses.filter((b) => b.status === 'Pending');
+
+export const approveBus = async (id) => {
+  const bus = findBus(id);
+  if (bus) bus.status = 'Approved';
+};
+
+export const rejectBus = async (id) => {
+  const bus = findBus(id);
+  if (bus) bus.status = 'Rejected';
+};
+
+export const getAllBuses = async () => [...buses];
+
 // Only the owner's own approved buses can be edited.
 export const getEditableBus = async (ownerId, busId) => {
   const bus = findBus(busId);

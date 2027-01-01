@@ -31,3 +31,20 @@ export const addComplaint = async ({ passengerId, busId, type, when, details, ev
   complaints.unshift(complaint);
   return withBus(complaint);
 };
+
+export const getAllComplaints = async () => complaints.map(withBus);
+
+export const markEvidenceVerified = async (id) => {
+  const complaint = complaints.find((c) => c.id === id);
+  if (complaint) complaint.evidenceVerified = true;
+};
+
+export const updateResolutionNote = async (id, note) => {
+  const complaint = complaints.find((c) => c.id === id);
+  if (complaint) complaint.resolutionNote = note;
+};
+
+export const updateComplaintStatus = async (id, status) => {
+  const complaint = complaints.find((c) => c.id === id);
+  if (complaint) complaint.status = status;
+};

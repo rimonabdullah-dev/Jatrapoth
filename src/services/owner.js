@@ -6,6 +6,9 @@ import { getAnnouncements } from './announcement.js';
 
 const average = (numbers) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
+const warnings = [...SAMPLE_WARNINGS];
+const notices = [...SAMPLE_OWNER_NOTICES];
+
 export const getOwnerDashboard = async (ownerId) => {
   const buses = await getAllOwnerBuses(ownerId);
   const active = buses.filter((b) => b.status === 'Approved');
@@ -18,21 +21,30 @@ export const getOwnerDashboard = async (ownerId) => {
     .filter((stars) => stars.length)
     .map(average);
 
-  const notices = SAMPLE_OWNER_NOTICES.filter((n) => n.ownerId === ownerId);
+  const ownerNotices = notices.filter((n) => n.ownerId === ownerId);
   const newest = [...open].sort((a, b) => b.when.localeCompare(a.when))[0];
   if (newest) {
-    notices.push({ id: newest.id, date: newest.when.slice(0, 10), message: `New complaint on ${newest.bus.registration}` });
+    ownerNotices.push({ id: newest.id, date: newest.when.slice(0, 10), message: `New complaint on ${newest.bus.registration}` });
   }
   const news = (await getAnnouncements()).find((a) => ['Everyone', 'Owners'].includes(a.audience));
-  if (news) notices.push({ id: news.id, date: news.date, message: `Announcement: ${news.title}` });
+  if (news) ownerNotices.push({ id: news.id, date: news.date, message: `Announcement: ${news.title}` });
 
   return {
     activeBuses: active.length,
     openComplaints: open.length,
     averageRating: busAverages.length ? average(busAverages).toFixed(1) : null,
-    warnings: SAMPLE_WARNINGS.filter((w) => w.ownerId === ownerId),
-    notices: notices.sort((a, b) => b.date.localeCompare(a.date)),
+    warnings: warnings.filter((w) => w.ownerId === ownerId),
+    notices: ownerNotices.sort((a, b) => b.date.localeCompare(a.date)),
   };
+};
+
+export const addWarning = async ({ ownerId, message }) => {
+  warnings.push({
+    id: `warn-${Date.now()}`,
+    ownerId,
+    date: new Date().toISOString().split('T')[0],
+    message,
+  });
 };
 
 // Complaints against this owner's buses, newest first. Passenger identity is not passed on.

@@ -21,8 +21,27 @@ export const login = async ({ identifier, password }) => {
   if (found.status === 'Pending') {
     throw new Error('Your owner account is waiting for admin approval.');
   }
+  if (found.status === 'Rejected') {
+    throw new Error('Your owner account registration was rejected.');
+  }
   return toSession(found);
 };
+
+export const getPendingOwners = async () => users.filter((u) => u.role === 'Owner' && u.status === 'Pending');
+
+export const approveOwner = async (id) => {
+  await delay();
+  const found = users.find((u) => u.id === id);
+  if (found) found.status = 'Approved';
+};
+
+export const rejectOwner = async (id) => {
+  await delay();
+  const found = users.find((u) => u.id === id);
+  if (found) found.status = 'Rejected';
+};
+
+export const getAllPassengers = async () => users.filter((u) => u.role === 'Passenger');
 
 export const updateProfile = async (id, { fullName, phone }) => {
   await delay();

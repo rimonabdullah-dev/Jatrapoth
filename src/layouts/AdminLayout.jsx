@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Check, MessageCircle, Users, Route, SlidersHorizontal, Megaphone, FileBarChart } from 'lucide-react';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
@@ -20,8 +20,10 @@ const sidebarItems = [
 
 export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  if (user?.role !== 'Admin') return <Navigate to="/passenger/login" replace />;
 
   const handleLogout = () => {
     setMobileOpen(false);
