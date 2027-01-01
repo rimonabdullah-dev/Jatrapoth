@@ -2,10 +2,10 @@ import { NavLink as RouterNavLink } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import './Sidebar.css';
 
-export default function Sidebar({ items = [], onLogout }) {
+export default function Sidebar({ items = [], onLogout, brand = 'Jatrapoth' }) {
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">Jatrapoth</div>
+      <div className="sidebar-brand">{brand}</div>
       <nav className="sidebar-nav">
         {items.map((item, i) => {
           const Icon = item.icon;

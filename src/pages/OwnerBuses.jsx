@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Badge from '../components/common/Badge/Badge.jsx';
 import Input from '../components/common/Input/Input.jsx';
@@ -18,7 +18,8 @@ export default function OwnerBuses() {
   const [buses, setBuses] = useState(null);
   const [values, setValues] = useState(empty);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const { state } = useLocation();
+  const [message, setMessage] = useState(state?.message ?? '');
   const [toRemove, setToRemove] = useState(null);
 
   useEffect(() => {

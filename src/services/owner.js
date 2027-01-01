@@ -34,3 +34,50 @@ export const getOwnerDashboard = async (ownerId) => {
     notices: notices.sort((a, b) => b.date.localeCompare(a.date)),
   };
 };
+
+// Complaints against this owner's buses, newest first. Passenger identity is not passed on.
+export const getFleetComplaints = async (ownerId) =>
+  (await getOwnerComplaints(ownerId))
+    .map(({ id, type, when, details, evidence, status, bus }) => ({ id, type, when, details, evidence, status, bus }))
+    .sort((a, b) => b.when.localeCompare(a.when));
+
+export const getFleetPerformance = async (ownerId) => {
+  const buses = (await getAllOwnerBuses(ownerId)).filter((b) => b.status !== 'Decommissioned');
+  const ratings = await getRatingsForBuses(buses.map((b) => b.id));
+  const complaints = await getOwnerComplaints(ownerId);
+
+  const rows = buses
+    .map((bus) => {
+      const stars = ratings.filter((r) => r.busId === bus.id).map((r) => r.stars);
+      return {
+        id: bus.id,
+        registration: bus.registration,
+        approved: bus.status === 'Approved',
+        average: stars.length ? average(stars) : null,
+        complaints: complaints.filter((c) => c.busId === bus.id).length,
+      };
+    })
+    // A bus still waiting for approval is listed only if it already has history.
+    .filter((row) => row.approved || row.average !== null || row.complaints > 0)
+    .sort((a, b) => (b.average ?? -1) - (a.average ?? -1));
+
+  // Highest and lowest rated buses are labelled, only when they actually differ.
+  const rated = rows.filter((r) => r.average !== null);
+  const best = rated[0]?.average;
+  const worst = rated[rated.length - 1]?.average;
+  const result = (avg) => {
+    if (avg === null || best === worst) return null;
+    if (avg === best) return 'best';
+    return avg === worst ? 'attention' : null;
+  };
+
+  const reviews = ratings
+    .filter((r) => r.review)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 5)
+    .map(({ id, stars, review, busId }) => ({
+      id, stars, review, registration: buses.find((b) => b.id === busId).registration,
+    }));
+
+  return { rows: rows.map((r) => ({ ...r, result: result(r.average) })), reviews };
+};

@@ -15,6 +15,9 @@ import PassengerNews from './pages/PassengerNews.jsx';
 import OwnerRegister from './pages/OwnerRegister.jsx';
 import OwnerDashboard from './pages/OwnerDashboard.jsx';
 import OwnerBuses from './pages/OwnerBuses.jsx';
+import OwnerEditBus from './pages/OwnerEditBus.jsx';
+import OwnerComplaints from './pages/OwnerComplaints.jsx';
+import OwnerRatings from './pages/OwnerRatings.jsx';
 import './styles/global.css';
 
 function App() {
@@ -39,9 +42,9 @@ function App() {
         <Route path="/owner/*" element={<OwnerLayout />}>
           <Route index element={<OwnerDashboard />} />
           <Route path="buses" element={<OwnerBuses />} />
-          <Route path="buses/:busId/edit" element={<div className="page-container"><h1>Edit bus (not implemented yet)</h1></div>} />
-          <Route path="complaints" element={<div className="page-container"><h1>Complaints (not implemented yet)</h1></div>} />
-          <Route path="ratings" element={<div className="page-container"><h1>Ratings (not implemented yet)</h1></div>} />
+          <Route path="buses/:busId/edit" element={<OwnerEditBus />} />
+          <Route path="complaints" element={<OwnerComplaints />} />
+          <Route path="ratings" element={<OwnerRatings />} />
           <Route path="*" element={<Navigate to="/owner" replace />} />
         </Route>
         <Route path="/admin/*" element={<AdminLayout />}>

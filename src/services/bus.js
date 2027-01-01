@@ -29,3 +29,23 @@ export const decommissionBus = async (ownerId, busId) => {
   if (!bus || bus.ownerId !== ownerId) throw new Error('Bus not found.');
   bus.status = 'Decommissioned';
 };
+
+// Only the owner's own approved buses can be edited.
+export const getEditableBus = async (ownerId, busId) => {
+  const bus = findBus(busId);
+  return bus && bus.ownerId === ownerId && bus.status === 'Approved' ? { ...bus } : null;
+};
+
+// Changing the registration number or route sends the bus back for approval.
+export const updateBus = async (ownerId, busId, { name, registration, route }) => {
+  if (!(await getEditableBus(ownerId, busId))) throw new Error('Bus not found.');
+  const wanted = registration.toUpperCase();
+  if (buses.some((b) => b.id !== busId && b.registration.toUpperCase() === wanted)) {
+    throw new Error('A bus with this registration number already exists.');
+  }
+  const bus = findBus(busId);
+  const needsApproval = bus.registration.toUpperCase() !== wanted || bus.route !== route;
+  Object.assign(bus, { name, registration: wanted, route });
+  if (needsApproval) bus.status = 'Pending';
+  return { needsApproval };
+};

@@ -1,54 +1,51 @@
-import { useState } from 'react';
-import { Outlet, useNavigate, Navigate } from 'react-router-dom';
-import { LayoutDashboard, MessageCircle, BarChart2, Bus } from 'lucide-react';
+import { Outlet, useNavigate, Navigate, NavLink } from 'react-router-dom';
 import Sidebar from '../components/common/Sidebar/Sidebar.jsx';
-import Navbar from '../components/common/Navbar/Navbar.jsx';
-import Footer from '../components/common/Footer/Footer.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import './OwnerLayout.css';
 
-const sidebarItems = [
-  { to: '/owner', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/owner/buses', label: 'My buses', icon: Bus },
-  { to: '/owner/complaints', label: 'Complaints', icon: MessageCircle },
-  { to: '/owner/ratings', label: 'Ratings and analytics', icon: BarChart2 },
+const links = [
+  { to: '/owner', label: 'Dashboard' },
+  { to: '/owner/buses', label: 'My buses' },
+  { to: '/owner/complaints', label: 'Complaints' },
+  { to: '/owner/ratings', label: 'Ratings and analytics' },
 ];
 
+const brand = <>Jatra<span className="owner-brand-accent">poth</span></>;
+
 export default function OwnerLayout() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    setMobileOpen(false);
     logout();
     navigate('/passenger/login');
   };
+
   // Mock route guard: only a logged-in (approved) owner gets in.
   if (user?.role !== 'Owner') return <Navigate to="/passenger/login" replace />;
 
   return (
     <div className="owner-layout">
-      <Sidebar
-        items={sidebarItems}
-        onLogout={handleLogout}
-      />
-      <div className="owner-mobile-nav">
-        <Navbar
-          brand="Jatrapoth"
-          links={sidebarItems}
-          onToggleMenu={() => setMobileOpen((v) => !v)}
-          onNavClick={() => setMobileOpen(false)}
-          mobileOpen={mobileOpen}
-          onLogout={handleLogout}
-        />
-      </div>
-      <div className="owner-main">
-        <main className="owner-content">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <Sidebar items={links} onLogout={handleLogout} brand={brand} />
+
+      {/* Phone design: every link is visible in the header. */}
+      <header className="owner-topnav">
+        <div className="owner-topnav-brand">{brand}</div>
+        <nav>
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === '/owner'} className={({ isActive }) => (isActive ? 'owner-toplink owner-toplink--active' : 'owner-toplink')}>
+              {l.label}
+            </NavLink>
+          ))}
+          <button type="button" className="owner-toplink owner-toplink--logout" onClick={handleLogout}>
+            Log out
+          </button>
+        </nav>
+      </header>
+
+      <main className="owner-content">
+        <Outlet />
+      </main>
     </div>
   );
 }
