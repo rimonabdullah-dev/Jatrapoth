@@ -75,8 +75,9 @@ export default function PassengerRating() {
             </select>
           </div>
 
-           <fieldset className="stars">
-             {[1, 2, 3, 4, 5].map((n) => (
+          <fieldset className="stars">
+            <legend>Your rating: {stars} of 5</legend>
+            {[1, 2, 3, 4, 5].map((n) => (
               <label key={n} className={n <= stars ? 'star star--on' : 'star'}>
                 <input
                   type="radio"

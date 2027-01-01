@@ -120,9 +120,6 @@
 }
 
 @media (max-width: 768px) {
-  .passenger-layout:not(:has(.home-hero)) > .navbar {
-    display: none;
-  }
   .passenger-layout:has(.home-hero) > .navbar {
     padding-bottom: 0;
   }

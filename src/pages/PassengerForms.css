@@ -8,7 +8,7 @@
 .star{position:relative;padding:4px;cursor:pointer;color:rgba(255,255,255,.4)}
 .star input{position:absolute;opacity:0;pointer-events:none;width:0;height:0;margin:0;}
 .star--on{color:var(--color-accent)}
-.stars legend, .stars legend.input-label { display:block; width:100%; max-width:100%; overflow-wrap:anywhere; white-space:normal; color:#fff !important; font-weight:700; }
+.stars legend { float:left; text-align:center; margin-bottom:4px; padding:0; display:block; width:100%; max-width:100%; overflow-wrap:anywhere; white-space:normal; color:#fff !important; font-weight:700; }
 .star{padding:5px;color:rgba(255,255,255,.4)}
 .star--on{color:var(--color-accent)}
 .star svg{width:42px;height:42px;fill:currentColor;stroke-width:1.4}
@@ -25,7 +25,7 @@
  .pform-page > .card{padding:0}
  .pform{gap:17px}
  .pform .btn{min-height:62px}
- .stars{padding:20px 18px}
- .star svg{width:42px;height:42px}
+ .stars{padding:20px 18px;gap:2px}
+ .star svg{width:min(42px,10vw);height:min(42px,10vw)}
  .pform-phone{display:block}
 }
