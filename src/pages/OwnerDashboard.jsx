@@ -23,9 +23,9 @@ export default function OwnerDashboard() {
   if (!data) return <LoadingIndicator />;
 
   const stats = [
-    { label: 'Active buses', value: data.activeBuses },
-    { label: 'Open complaints', value: data.openComplaints },
-    { label: 'Average rating', value: data.averageRating ? `${data.averageRating} / 5` : 'No ratings' },
+    { label: 'Active buses', value: data.activeBuses, tone: 'plain' },
+    { label: 'Open complaints', value: data.openComplaints, tone: 'danger' },
+    { label: 'Average rating', value: data.averageRating ? `${data.averageRating} / 5` : 'No ratings', tone: 'accent' },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function OwnerDashboard() {
 
       <div className="owner-stats">
         {stats.map((s) => (
-          <Card key={s.label}>
+          <Card key={s.label} className={`owner-stat owner-stat--${s.tone}`}>
             <p className="owner-muted">{s.label}</p>
             <p className="owner-stat-value">{s.value}</p>
           </Card>

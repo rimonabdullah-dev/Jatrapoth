@@ -18,6 +18,8 @@
 .pform-list a{display:block;padding:15px 18px;border:1px solid var(--color-border);border-radius:15px;background:#fff;font-weight:700;color:var(--color-text)}
 .pform-subtitle{font-size:1.2rem;margin:0 0 14px}
 .pform-link{display:block;padding:15px 18px;background:#fff;border:1px solid var(--color-border);border-radius:15px;font-weight:700;text-align:center}
+.pform-link--primary{background:var(--color-accent);border-color:var(--color-accent);color:#1b2824}
+.btn.pform-logout{color:var(--color-danger)}
 .pform-phone{display:none}
 @media(max-width:768px){
  .pform-page{padding:30px 26px 55px;gap:18px}

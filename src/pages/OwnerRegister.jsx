@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Brand from '../components/common/Brand/Brand.jsx';
 import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
@@ -60,7 +61,7 @@ export default function OwnerRegister() {
   return (
     <div className="auth-page owner-register">
       <section className="auth-intro">
-        <Link to="/passenger" className="auth-brand">Jatrapoth</Link>
+        <Link to="/passenger" className="auth-brand"><Brand /></Link>
         <p className="auth-headline">Run a fleet passengers can trust.</p>
         <p className="auth-tagline">An admin must approve your account before you can add buses.</p>
       </section>

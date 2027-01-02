@@ -75,7 +75,7 @@ export default function PassengerProfile() {
           <Input id="profile-phone" label="Phone" type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setSaved(false); }} />
           {error && <p className="pform-error" role="alert">{error}</p>}
           {saved && <p className="pform-success" role="status">Changes saved.</p>}
-          <Button type="submit" disabled={isSaving}>Save changes</Button>
+          <Button type="submit" variant="secondary" disabled={isSaving}>Save changes</Button>
         </form>
       </Card>
 
@@ -93,10 +93,10 @@ export default function PassengerProfile() {
         </ul>
       </Card>
 
-      <Link to="/passenger/rating" className="pform-link">Rate a bus</Link>
+      <Link to="/passenger/rating" className="pform-link pform-link--primary">Rate a bus</Link>
       {/* Desktop has these in the top bar. */}
       <Link to="/passenger/news" className="pform-link pform-phone">Announcements</Link>
-      <Button variant="secondary" className="pform-phone" onClick={handleLogout}>Log out</Button>
+      <Button variant="ghost" className="pform-phone pform-logout" onClick={handleLogout}>Log out</Button>
     </div>
   );
 }

@@ -35,8 +35,30 @@
   margin: 0;
 }
 
-.owner-warning {
-  border-left: 5px solid var(--color-danger);
+.card.owner-stat--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #fff;
+}
+
+.card.owner-stat--danger .owner-muted {
+  color: #fff;
+}
+
+.card.owner-stat--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #1b2824;
+}
+
+.card.owner-stat--accent .owner-muted {
+  color: #1b2824;
+}
+
+.card.owner-warning {
+  background: #fbeae3;
+  border-color: #fbeae3;
+  color: var(--color-danger);
 }
 
 .owner-list {
@@ -59,13 +81,67 @@
   min-width: auto;
 }
 
-.owner-bus,
-.owner-bus-side {
+.owner-bus {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.owner-bus-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--spacing);
+  gap: 8px;
+}
+
+.owner-bus-head .owner-subtitle {
+  margin: 0;
+}
+
+/* The status is plain coloured text in the design, not a pill. */
+.owner-bus-head .badge {
+  background: none;
+  padding: 0;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+.owner-bus-head .badge--warning {
+  color: #8a6100;
+}
+
+.owner-bus-side {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.owner-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.owner-route .select {
+  min-height: 46px;
+  padding: 8px 10px;
+}
+
+.owner-bus-side .btn {
+  min-height: 46px;
+}
+
+.owner-bus-side .btn--secondary {
+  border-color: var(--color-border);
+}
+
+.btn.btn-outline-danger {
+  background: #fff;
+  color: var(--color-danger);
+  border: 1.5px solid var(--color-danger);
 }
 
 .owner-form {
@@ -236,12 +312,31 @@
 
 @media (max-width: 480px) {
   .owner-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Keep Route, Edit and Decommission on one row, as in the design. */
+  .owner-bus-side,
+  .owner-route {
+    gap: 6px;
+  }
+
+  .owner-bus-side .btn {
+    font-size: 0.875rem;
+    padding-inline: 10px;
+  }
+
+  .owner-route .select {
+    padding: 6px;
   }
 }
 
 /* Very narrow phones: keep the four-column table inside the card. */
 @media (max-width: 360px) {
+  .owner-stat-value {
+    font-size: 1.35rem;
+  }
+
   .owner-table {
     font-size: 0.72rem;
     overflow-wrap: anywhere;

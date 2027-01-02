@@ -1,3 +1,4 @@
+import Brand from '../components/common/Brand/Brand.jsx';
 import { useState, useEffect, startTransition } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn, LayoutDashboard } from 'lucide-react';
@@ -65,7 +66,7 @@ export default function PassengerLayout() {
   return (
     <div className="passenger-layout">
       <Navbar
-        brand="Jatrapoth"
+        brand={<Brand />}
         links={links}
         onLogout={user ? handleLogout : undefined}
         onToggleMenu={() => setMobileOpen((v) => !v)}

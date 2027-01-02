@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import Brand from '../components/common/Brand/Brand.jsx';
 import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
@@ -56,7 +57,7 @@ export default function PassengerRegister() {
   return (
     <div className="auth-page">
       <section className="auth-intro">
-        <Link to="/passenger" className="auth-brand">Jatrapoth</Link>
+        <Link to="/passenger" className="auth-brand"><Brand /></Link>
         <p className="auth-headline auth-desktop">Your voice can make the next ride better.</p>
         <p className="auth-tagline auth-desktop">Report buses, follow complaints and save routes.</p>
         <p className="auth-tagline auth-phone">Join to report buses and save your routes.</p>

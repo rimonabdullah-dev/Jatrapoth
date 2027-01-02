@@ -27,6 +27,7 @@ import AdminEditRoute from './pages/AdminEditRoute.jsx';
 import AdminFareRate from './pages/AdminFareRate.jsx';
 import AdminAnnouncements from './pages/AdminAnnouncements.jsx';
 import AdminReports from './pages/AdminReports.jsx';
+import './styles/fonts.css';
 import './styles/global.css';
 
 function App() {

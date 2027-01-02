@@ -7,7 +7,7 @@ import Button from '../components/common/Button/Button.jsx';
 import ConfirmationDialog from '../components/common/ConfirmationDialog/ConfirmationDialog.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { useAuth } from '../hooks/useAuth.js';
-import { getOwnerBuses, addBus, decommissionBus, resubmitBus } from '../services/bus.js';
+import { getOwnerBuses, addBus, updateBus, decommissionBus, resubmitBus } from '../services/bus.js';
 import { getRouteCodes } from '../services/route.js';
 import './OwnerPages.css';
 
@@ -28,6 +28,7 @@ export default function OwnerBuses() {
   const { state } = useLocation();
   const [message, setMessage] = useState(state?.message ?? '');
   const [toRemove, setToRemove] = useState(null);
+  const [routeChange, setRouteChange] = useState(null); // { bus, route } waiting for confirmation
 
   useEffect(() => {
     let cancelled = false;
@@ -71,6 +72,18 @@ export default function OwnerBuses() {
     setMessage(`${bus.registration} was sent for approval again.`);
   };
 
+  const handleRouteChange = async () => {
+    const { bus, route } = routeChange;
+    setRouteChange(null);
+    try {
+      await updateBus(user.id, bus.id, { name: bus.name, registration: bus.registration, route });
+      setBuses(await getOwnerBuses(user.id));
+      setMessage(`${bus.registration} moved to route ${route}. It is waiting for approval again.`);
+    } catch (err) {
+      setMessage(err.message);
+    }
+  };
+
   const handleDecommission = async () => {
     const bus = { ...toRemove };
     setToRemove(null);
@@ -89,21 +102,32 @@ export default function OwnerBuses() {
 
       {buses.map((bus) => (
         <Card key={bus.id} className="owner-bus">
-          <div>
+          <div className="owner-bus-head">
             <h2 className="owner-subtitle">{bus.registration}</h2>
             <Badge variant={STATUS_BADGE[bus.status].variant}>{STATUS_BADGE[bus.status].label}</Badge>
           </div>
           {bus.status === 'Approved' && (
             <div className="owner-bus-side">
-              <span className="owner-muted">{bus.route ? `Route ${bus.route}` : 'No route yet'}</span>
+              <label className="owner-route">
+                Route
+                <select
+                  className="select"
+                  aria-label={`Route for ${bus.registration}`}
+                  value={bus.route}
+                  onChange={(e) => setRouteChange({ bus: { ...bus }, route: e.target.value })}
+                >
+                  {!bus.route && <option value="">No route yet</option>}
+                  {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
+                </select>
+              </label>
               <Link to={`/owner/buses/${bus.id}/edit`} className="btn btn--secondary">Edit</Link>
-              <Button variant="danger" onClick={() => setToRemove(bus)}>Decommission</Button>
+              <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Decommission</Button>
             </div>
           )}
           {bus.status === 'Rejected' && (
             <div className="owner-bus-side">
               <Button variant="secondary" onClick={() => handleResubmit(bus)}>Submit again</Button>
-              <Button variant="danger" onClick={() => setToRemove(bus)}>Remove</Button>
+              <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Remove</Button>
             </div>
           )}
         </Card>
@@ -124,6 +148,15 @@ export default function OwnerBuses() {
           <Button type="submit">Submit for approval</Button>
         </form>
       </Card>
+
+      <ConfirmationDialog
+        isOpen={Boolean(routeChange)}
+        title="Change route?"
+        message={`${routeChange?.bus.registration} will move to route ${routeChange?.route} and wait for admin approval again. Passengers will not see it until it is approved.`}
+        confirmLabel="Change route"
+        onConfirm={handleRouteChange}
+        onCancel={() => setRouteChange(null)}
+      />
 
       <ConfirmationDialog
         isOpen={Boolean(toRemove)}
