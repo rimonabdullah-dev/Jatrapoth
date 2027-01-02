@@ -74,57 +74,61 @@ export default function PassengerReport() {
       <h1 className="report-title">Report a bus</h1>
       <Card>
         <form className="report-form" onSubmit={handleSubmit} noValidate>
-          <div className="input-group">
-            <label htmlFor="bus" className="input-label">Bus</label>
-            <select id="bus" className="report-select" value={busId} onChange={(e) => setBusId(e.target.value)}>
-              {buses.map((b) => (
-                <option key={b.id} value={b.id}>{b.name} · {b.route} · {b.registration}</option>
-              ))}
-            </select>
-          </div>
+          <div className="report-col">
+            <div className="input-group">
+              <label htmlFor="bus" className="input-label">Bus</label>
+              <select id="bus" className="report-select" value={busId} onChange={(e) => setBusId(e.target.value)}>
+                {buses.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name} · {b.route} · {b.registration}</option>
+                ))}
+              </select>
+            </div>
 
-          {/* Phone design: choice buttons. Desktop design: a select. */}
-          <fieldset className="report-types">
-            <legend className="input-label">What happened?</legend>
-            {COMPLAINT_TYPES.map((t) => (
-              <label key={t} className="report-type">
-                <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} />
-                <span>{t}</span>
-              </label>
-            ))}
-          </fieldset>
-          <div className="input-group report-type-select">
-            <label htmlFor="type" className="input-label">What happened?</label>
-            <select id="type" className="report-select" value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="">Choose one</option>
+            {/* Phone design: choice buttons. Desktop design: a select. */}
+            <fieldset className="report-types">
+              <legend className="input-label">What happened?</legend>
               {COMPLAINT_TYPES.map((t) => (
-                <option key={t} value={t}>{t}</option>
+                <label key={t} className="report-type">
+                  <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} />
+                  <span>{t}</span>
+                </label>
               ))}
-            </select>
+            </fieldset>
+            <div className="input-group report-type-select">
+              <label htmlFor="type" className="input-label">What happened?</label>
+              <select id="type" className="report-select" value={type} onChange={(e) => setType(e.target.value)}>
+                <option value="">Choose one</option>
+                {COMPLAINT_TYPES.map((t) => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+
+            <Input id="when" label="When" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+            <Textarea
+              id="details"
+              label="Details"
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+              placeholder="Tell us what happened"
+            />
           </div>
 
-          <Input id="when" label="When" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
-          <Textarea
-            id="details"
-            label="Details"
-            value={details}
-            onChange={(e) => setDetails(e.target.value)}
-            placeholder="Tell us what happened"
-          />
+          <div className="report-col">
+            <label className="report-upload">
+              <input type="file" accept="image/*,video/*" onChange={handleFile} />
+              <span>+ Add photo or video<span className="report-wide"> evidence</span></span>
+            </label>
+            {evidence && (
+              evidence.type.startsWith('video/')
+                ? <video controls className="preview-media" src={evidence.url} />
+                : <img className="preview-media" src={evidence.url} alt={evidence.name} />
+            )}
 
-          <label className="report-upload">
-            <input type="file" accept="image/*,video/*" onChange={handleFile} />
-            <span>+ Add photo or video<span className="report-wide"> evidence</span></span>
-          </label>
-          {evidence && (
-            evidence.type.startsWith('video/')
-              ? <video controls className="preview-media" src={evidence.url} />
-              : <img className="preview-media" src={evidence.url} alt={evidence.name} />
-          )}
-
-          {error && <p className="report-error" role="alert">{error}</p>}
-          <Button type="submit" disabled={isSaving}>Submit complaint</Button>
-          <p className="report-note report-wide">You can follow the status on the Track page after submitting.</p>
+            {error && <p className="report-error" role="alert">{error}</p>}
+            <Button type="submit" disabled={isSaving}>Submit complaint</Button>
+            <p className="report-note report-wide">You can follow the status on the Track page after submitting.</p>
+          </div>
         </form>
       </Card>
     </div>

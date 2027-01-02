@@ -100,54 +100,58 @@ export default function OwnerBuses() {
       {message && <p className="owner-success" role="status">{message}</p>}
       {buses.length === 0 && <p className="owner-muted">No buses yet.</p>}
 
-      {buses.map((bus) => (
-        <Card key={bus.id} className="owner-bus">
-          <div className="owner-bus-head">
-            <h2 className="owner-subtitle">{bus.registration}</h2>
-            <Badge variant={STATUS_BADGE[bus.status].variant}>{STATUS_BADGE[bus.status].label}</Badge>
-          </div>
-          {bus.status === 'Approved' && (
-            <div className="owner-bus-side">
-              <label className="owner-route">
-                Route
-                <select
-                  className="select"
-                  aria-label={`Route for ${bus.registration}`}
-                  value={bus.route}
-                  onChange={(e) => setRouteChange({ bus: { ...bus }, route: e.target.value })}
-                >
-                  {!bus.route && <option value="">No route yet</option>}
-                  {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
-                </select>
-              </label>
-              <Link to={`/owner/buses/${bus.id}/edit`} className="btn btn--secondary">Edit</Link>
-              <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Decommission</Button>
-            </div>
-          )}
-          {bus.status === 'Rejected' && (
-            <div className="owner-bus-side">
-              <Button variant="secondary" onClick={() => handleResubmit(bus)}>Submit again</Button>
-              <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Remove</Button>
-            </div>
-          )}
-        </Card>
-      ))}
+      <div className="owner-buses-cols">
+        <div className="owner-buses-list">
+          {buses.map((bus) => (
+            <Card key={bus.id} className="owner-bus">
+              <div className="owner-bus-head">
+                <h2 className="owner-subtitle">{bus.registration}</h2>
+                <Badge variant={STATUS_BADGE[bus.status].variant}>{STATUS_BADGE[bus.status].label}</Badge>
+              </div>
+              {bus.status === 'Approved' && (
+                <div className="owner-bus-side">
+                  <label className="owner-route">
+                    Route
+                    <select
+                      className="select"
+                      aria-label={`Route for ${bus.registration}`}
+                      value={bus.route}
+                      onChange={(e) => setRouteChange({ bus: { ...bus }, route: e.target.value })}
+                    >
+                      {!bus.route && <option value="">No route yet</option>}
+                      {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
+                    </select>
+                  </label>
+                  <Link to={`/owner/buses/${bus.id}/edit`} className="btn btn--secondary">Edit</Link>
+                  <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Decommission</Button>
+                </div>
+              )}
+              {bus.status === 'Rejected' && (
+                <div className="owner-bus-side">
+                  <Button variant="secondary" onClick={() => handleResubmit(bus)}>Submit again</Button>
+                  <Button variant="danger" className="btn-outline-danger" onClick={() => setToRemove(bus)}>Remove</Button>
+                </div>
+              )}
+            </Card>
+          ))}
+        </div>
 
-      <Card>
-        <h2 className="owner-subtitle">Add a bus</h2>
-        <form className="owner-form" onSubmit={handleAdd} noValidate>
-          <Input id="bus-name" label="Bus name" {...field('name')} />
-          <Input id="bus-registration" label="Registration number" {...field('registration')} />
-          <div className="input-group">
-            <label htmlFor="bus-route" className="input-label">Route</label>
-            <select id="bus-route" className="select" {...field('route')}>
-              {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
-          </div>
-          {error && <p className="owner-error" role="alert">{error}</p>}
-          <Button type="submit">Submit for approval</Button>
-        </form>
-      </Card>
+        <Card className="owner-add">
+          <h2 className="owner-subtitle">Add a bus</h2>
+          <form className="owner-form" onSubmit={handleAdd} noValidate>
+            <Input id="bus-name" label="Bus name" {...field('name')} />
+            <Input id="bus-registration" label="Registration number" {...field('registration')} />
+            <div className="input-group">
+              <label htmlFor="bus-route" className="input-label">Route</label>
+              <select id="bus-route" className="select" {...field('route')}>
+                {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
+              </select>
+            </div>
+            {error && <p className="owner-error" role="alert">{error}</p>}
+            <Button type="submit">Submit for approval</Button>
+          </form>
+        </Card>
+      </div>
 
       <ConfirmationDialog
         isOpen={Boolean(routeChange)}

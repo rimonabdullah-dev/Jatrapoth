@@ -128,6 +128,7 @@
 .owner-route .select {
   min-height: 46px;
   padding: 8px 10px;
+  min-width: 84px;
 }
 
 .owner-bus-side .btn {
@@ -340,5 +341,27 @@
   .owner-table {
     font-size: 0.72rem;
     overflow-wrap: anywhere;
+  }
+}
+
+.owner-buses-cols,
+.owner-buses-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+/* Desktop design: the bus list on the left, "Add a bus" on the right. */
+@media (min-width: 1180px) {
+  .owner-buses-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+
+  .owner-route,
+  .owner-route .select {
+    flex: 1;
   }
 }

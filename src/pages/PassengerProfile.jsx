@@ -67,7 +67,7 @@ export default function PassengerProfile() {
   };
 
   return (
-    <div className="pform-page">
+    <div className="pform-page profile-page">
       <h1 className="pform-title">My profile</h1>
       <Card>
         <form className="pform" onSubmit={handleSubmit} noValidate>
@@ -79,24 +79,26 @@ export default function PassengerProfile() {
         </form>
       </Card>
 
-      <Card>
-        <h2 className="pform-subtitle">Favourite routes</h2>
-        {favourites?.length === 0 && (
-          <p className="pform-muted">No favourite routes yet. <Link to="/passenger/routes">Browse routes</Link></p>
-        )}
-        <ul className="pform-list">
-          {favourites?.map((r) => (
-            <li key={r.id}>
-              <Link to="/passenger/routes">{r.name} {r.from} to {r.to}</Link>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <div className="profile-side">
+        <Card>
+          <h2 className="pform-subtitle">Favourite routes</h2>
+          {favourites?.length === 0 && (
+            <p className="pform-muted">No favourite routes yet. <Link to="/passenger/routes">Browse routes</Link></p>
+          )}
+          <ul className="pform-list">
+            {favourites?.map((r) => (
+              <li key={r.id}>
+                <Link to="/passenger/routes"><span className="pform-badge">{r.name}</span> {r.from} to {r.to}</Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
 
-      <Link to="/passenger/rating" className="pform-link pform-link--primary">Rate a bus</Link>
-      {/* Desktop has these in the top bar. */}
-      <Link to="/passenger/news" className="pform-link pform-phone">Announcements</Link>
-      <Button variant="ghost" className="pform-phone pform-logout" onClick={handleLogout}>Log out</Button>
+        <Link to="/passenger/rating" className="pform-link pform-link--primary">Rate a bus</Link>
+        {/* Desktop has these in the top bar. */}
+        <Link to="/passenger/news" className="pform-link pform-phone">Announcements</Link>
+        <Button variant="ghost" className="pform-phone pform-logout" onClick={handleLogout}>Log out</Button>
+      </div>
     </div>
   );
 }

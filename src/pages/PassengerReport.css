@@ -1,7 +1,7 @@
 .report-page{max-width:760px;margin:0 auto;padding:52px 5vw 70px;}
 .report-title{font-size:2.2rem;line-height:1.2;margin:0 0 22px;font-weight:800;color:var(--color-text)}
 .report-page > .card{border:0;background:transparent;box-shadow:none;padding:0}
-.report-form{display:flex;flex-direction:column;gap:18px}
+.report-form,.report-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .report-form .input-group{gap:7px}
 .report-select{width:100%;min-height:56px;border-radius:15px;padding:13px 16px}
 .report-types{display:none}
@@ -10,7 +10,7 @@
 .report-form .textarea{min-height:145px;resize:vertical}
 .report-upload{display:block;padding:23px 16px;border:2px dashed #a9bdb5;border-radius:17px;text-align:center;color:var(--color-primary);background:#edf3ef;font-weight:750;cursor:pointer}
 .report-upload input{position:absolute;opacity:0;width:1px;height:1px}
-.report-form > .btn{background:#a93625;color:#fff;min-height:58px}
+.report-form .btn{background:#a93625;color:#fff;min-height:58px}
 .report-error{color:var(--color-danger);margin:0;font-size:.9rem}
 .report-note{color:var(--color-muted);font-size:.88rem;margin:0}
 .preview-media{width:100%;max-height:240px;object-fit:contain;border-radius:15px}
@@ -18,7 +18,7 @@
  .report-page{padding:30px 26px 55px;max-width:600px}
  .report-title{font-size:2rem;margin-bottom:20px}
  .report-page > .card{padding:0}
- .report-form{gap:16px}
+ .report-form,.report-col{gap:16px}
  .report-select{min-height:58px}
  .report-types{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
  .report-types legend{margin-bottom:0}
@@ -31,5 +31,12 @@
  .report-form .input-group .input{min-height:58px}
  .report-form .textarea{min-height:145px}
  .report-upload{padding:24px 12px;border-radius:17px;font-size:1rem}
- .report-form > .btn{min-height:62px;font-size:1.05rem}
+ .report-form .btn{min-height:62px;font-size:1.05rem}
+}
+
+/* Desktop design: the evidence box and submit button sit in a second column. */
+@media(min-width:900px){
+ .report-page{max-width:1100px}
+ .report-form{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+ .report-upload{display:flex;align-items:center;justify-content:center;min-height:260px;margin-top:28px}
 }

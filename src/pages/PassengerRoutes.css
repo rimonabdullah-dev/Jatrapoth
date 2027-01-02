@@ -37,3 +37,17 @@
  .route-actions .btn{width:100%;flex:auto;min-height:52px}
  .route-actions .btn--primary{display:none}
 }
+
+/* Desktop design: search beside the title, and the stops in one horizontal line. */
+@media(min-width:900px){
+ .routes-page{display:grid;grid-template-columns:1fr minmax(260px,360px);column-gap:24px;align-items:center;align-content:start}
+ .routes-header,.routes-search-wrap{margin-bottom:22px}
+ .routes-list{grid-column:1/-1}
+ .route-card-head{display:flex}
+ .route-stops{flex-direction:row;padding:0 0 4px;overflow-x:auto}
+ .route-stops .route-stop{flex:1 0 84px;justify-content:center;align-items:flex-start;min-height:0;padding:30px 4px 0;text-align:center;overflow-wrap:anywhere}
+ .route-stops .route-stop::before{top:12px;left:50%;transform:translate(-50%,-50%)}
+ .route-stops .route-stop:not(:last-child)::after{top:10.5px;left:50%;width:100%;height:3px}
+ .route-actions .btn{flex:0 0 auto}
+ .route-actions .btn.btn--primary{background:var(--color-accent);border-color:var(--color-accent);color:#1b2824}
+}

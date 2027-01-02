@@ -56,9 +56,10 @@ export default function PassengerTrack() {
             ) : (
               <ol className="track-steps">
                 {COMPLAINT_STATUSES.map((step, i) => {
-                  const done = i <= COMPLAINT_STATUSES.indexOf(c.status);
+                  const current = COMPLAINT_STATUSES.indexOf(c.status);
+                  const state = i < current ? ' track-step--done' : i === current ? ' track-step--done track-step--current' : '';
                   return (
-                    <li key={step} className={done ? 'track-step track-step--done' : 'track-step'}>
+                    <li key={step} className={`track-step${state}`}>
                       {step}
                       <span className="track-step-note">
                         {' · '}{stepNotes[step]}
