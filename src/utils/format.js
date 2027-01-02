@@ -1,10 +1,5 @@
 // Shared formatting helpers.
 
-export function formatDate(value) {
-  if (!value) return '-';
-  return new Date(value).toLocaleDateString('en-US');
-}
-
 // "24 Dec" — accepts "2026-12-24" or "2026-12-24T10:30" (read as local time).
 export function shortDate(value) {
   if (!value) return '';

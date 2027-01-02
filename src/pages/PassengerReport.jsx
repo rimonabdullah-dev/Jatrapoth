@@ -78,7 +78,7 @@ export default function PassengerReport() {
             <label htmlFor="bus" className="input-label">Bus</label>
             <select id="bus" className="report-select" value={busId} onChange={(e) => setBusId(e.target.value)}>
               {buses.map((b) => (
-                <option key={b.id} value={b.id}>{b.name} · {b.route}</option>
+                <option key={b.id} value={b.id}>{b.name} · {b.route} · {b.registration}</option>
               ))}
             </select>
           </div>

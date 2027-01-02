@@ -4,12 +4,16 @@ import { Search, MapPin, Megaphone, User } from 'lucide-react';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import Select from '../components/common/Select/Select.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { getFareStops } from '../services/fare.js';
 import { getAnnouncements } from '../services/announcement.js';
 import './PassengerHome.css';
 
 export default function PassengerHome() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // Reporting, tracking and the profile are for passengers (guests are asked to log in).
+  const passengerTools = !user || user.role === 'Passenger';
   const [stops, setStops] = useState([]);
   useEffect(() => {
     getFareStops().then((result) => setStops(result ?? []));
@@ -56,7 +60,7 @@ export default function PassengerHome() {
       </section>
 
       <section className="home-quick-links">
-        {quickLinks.map((q, i) => {
+        {quickLinks.filter((q) => passengerTools || q.to === '/passenger/routes').map((q, i) => {
           const Icon = q.icon;
           return (
             <Card key={i} className="quick-link-card">
@@ -77,7 +81,7 @@ export default function PassengerHome() {
             {latest && <p>{latest.title}. {latest.message}</p>}
             <p className="home-cta-links">
               <Link to="/passenger/news">Announcements</Link>
-              <Link to="/passenger/profile">My profile</Link>
+              {passengerTools && <Link to="/passenger/profile">My profile</Link>}
             </p>
           </div>
         </Card>

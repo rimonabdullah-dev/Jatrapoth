@@ -13,7 +13,8 @@ export const getFareRates = async () => ({ current: current(), history: newestFi
 export const addFareRate = async ({ perKm, minimum, effectiveFrom }) => {
   if (perKm === '' || minimum === '' || !effectiveFrom) throw new Error('All fields are required.');
   const rate = { effectiveFrom, perKm: Number(perKm), minimum: Number(minimum) };
-  if (!(rate.perKm > 0) || !(rate.minimum > 0)) throw new Error('Per km and minimum fare must be more than 0.');
+  if (!(rate.perKm >= 0.5 && rate.perKm <= 100)) throw new Error('Per km must be from 0.50 to 100 taka.');
+  if (!(rate.minimum >= 1 && rate.minimum <= 1000)) throw new Error('Minimum fare must be from 1 to 1000 taka.');
   const same = rates.findIndex((r) => r.effectiveFrom === effectiveFrom);
   if (same >= 0) rates[same] = rate;
   else rates.push(rate);

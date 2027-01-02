@@ -4,12 +4,10 @@ import Card from '../components/common/Card/Card.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getComplaints } from '../services/complaint.js';
 import { COMPLAINT_STATUSES } from '../data/complaints.js';
+import { shortDate } from '../utils/format.js';
 import './PassengerTrack.css';
 
 const stepNotes = { Pending: 'submitted', Reviewed: 'being checked', Resolved: 'not yet' };
-
-const formatDate = (when) =>
-  new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 export default function PassengerTrack() {
   const navigate = useNavigate();
@@ -51,7 +49,7 @@ export default function PassengerTrack() {
               <h2 className="track-type">{c.type}</h2>
               <span className={`track-status status-${c.status.toLowerCase()}`}>{c.status}</span>
             </div>
-            <p className="track-meta">{c.bus.name} · {c.bus.route} · {formatDate(c.when)}</p>
+            <p className="track-meta">{c.bus.name} · {c.bus.route} · {shortDate(c.when)}</p>
 
             {c.status === 'Resolved' ? (
               <Link to={`/passenger/rating?bus=${c.busId}`} className="track-rate">Rate this bus</Link>

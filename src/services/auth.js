@@ -12,6 +12,19 @@ const toSession = ({ id, role, fullName, phone, email, companyName }) => ({ id, 
 const isTaken = (phone, email) =>
   users.some((u) => u.phone === phone || u.email.toLowerCase() === email.toLowerCase());
 
+// Buses are shown to passengers only while their owner is an active, approved owner.
+export const isActiveOwner = (id) => {
+  const u = users.find((x) => x.id === id);
+  return u?.role === 'Owner' && u.status === 'Approved' && (u.access ?? 'Active') === 'Active';
+};
+
+// A saved session is kept only if that account still exists and may still log in.
+export const getSession = (id) => {
+  const u = users.find((x) => x.id === id);
+  if (!u || (u.access && u.access !== 'Active') || u.status === 'Pending' || u.status === 'Rejected') return null;
+  return toSession(u);
+};
+
 export const login = async ({ identifier, password }) => {
   await delay();
   const id = identifier.trim().toLowerCase();

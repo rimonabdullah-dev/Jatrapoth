@@ -9,7 +9,9 @@ function readStoredUser() {
   try {
     const user = JSON.parse(localStorage.getItem(STORAGE_KEY));
     // Drop sessions saved by the old mock login, which could contain a password.
-    if (user?.id && !user.password) return user;
+    // Mock data restarts on reload, so the saved account may no longer exist.
+    const session = user?.id ? authService.getSession(user.id) : null;
+    if (session) return session;
     localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Storage unavailable or invalid: start logged out.

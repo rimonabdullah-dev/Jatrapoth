@@ -1,6 +1,6 @@
 import { useState, useEffect, startTransition } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn } from 'lucide-react';
+import { Home, Ticket, Route, MessageCircle, MapPin, Newspaper, User, LogIn, LayoutDashboard } from 'lucide-react';
 import Navbar from '../components/common/Navbar/Navbar.jsx';
 import MobileNav from '../components/common/MobileNav/MobileNav.jsx';
 import Footer from '../components/common/Footer/Footer.jsx';
@@ -26,6 +26,8 @@ const mobileLinks = [
   { to: '/passenger/track', label: 'Track', icon: MapPin },
 ];
 
+const PASSENGER_ONLY = ['/passenger/report', '/passenger/track', '/passenger/profile'];
+
 export default function PassengerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user, logout } = useAuth();
@@ -44,9 +46,12 @@ export default function PassengerLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const links = user
-    ? desktopLinks.filter((l) => l.to !== '/passenger/login')
-    : desktopLinks;
+  // Owners and admins cannot use the passenger-only pages; give them a way back instead.
+  const panel = user && user.role !== 'Passenger' ? `/${user.role.toLowerCase()}` : null;
+  const allowed = (l) =>
+    !(user && l.to === '/passenger/login') && !(panel && PASSENGER_ONLY.includes(l.to));
+  const back = panel ? [{ to: panel, label: 'My panel', icon: LayoutDashboard }] : [];
+  const links = [...desktopLinks.filter(allowed), ...back];
 
   const handleLogout = () => {
     setMobileOpen(false);
@@ -71,7 +76,7 @@ export default function PassengerLayout() {
         <Outlet />
       </main>
       <Footer />
-      <MobileNav links={mobileLinks} />
+      <MobileNav links={[...mobileLinks.filter(allowed), ...back]} />
     </div>
   );
 }

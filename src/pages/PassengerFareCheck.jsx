@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import Button from '../components/common/Button/Button.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { calculateFare, getFareStops } from '../services/fare.js';
 import './PassengerFareCheck.css';
 
 export default function PassengerFareCheck() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const searchParams = new URLSearchParams(location.search);
   const fromParam = searchParams.get('from') || '';
   const toParam = searchParams.get('to') || '';
@@ -117,7 +119,9 @@ export default function PassengerFareCheck() {
                 <span className="fare-detail-value">৳ {fare.minimum}</span>
               </div>
             </div>
-            <Link to="/passenger/report" className="fare-report-link">Charged more? Report it</Link>
+            {(!user || user.role === 'Passenger') && (
+              <Link to="/passenger/report" className="fare-report-link">Charged more? Report it</Link>
+            )}
           </div>
         )}
 

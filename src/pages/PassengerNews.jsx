@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import Card from '../components/common/Card/Card.jsx';
 import { getAnnouncements } from '../services/announcement.js';
+import { shortDate } from '../utils/format.js';
 import './PassengerNews.css';
-
-const formatDate = (date) =>
-  new Date(`${date}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 export default function PassengerNews() {
   const [items, setItems] = useState(null);
@@ -25,7 +23,7 @@ export default function PassengerNews() {
       {items?.length === 0 && <p>No announcements yet.</p>}
       {items?.map((item, i) => (
         <Card key={item.id}>
-          <p className="news-date">{formatDate(item.date)}{i === 0 && ' · New'}</p>
+          <p className="news-date">{shortDate(item.date)}{i === 0 && ' · New'}</p>
           <h2 className="news-heading">{item.title}</h2>
           <p className="news-message">{item.message}</p>
         </Card>

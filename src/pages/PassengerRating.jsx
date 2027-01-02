@@ -16,6 +16,7 @@ export default function PassengerRating() {
   const { user } = useAuth();
   const [buses, setBuses] = useState([]);
   const [busId, setBusId] = useState('');
+  const [missing, setMissing] = useState(false);
   const [stars, setStars] = useState(0);
   const [review, setReview] = useState('');
   const [error, setError] = useState('');
@@ -32,7 +33,10 @@ export default function PassengerRating() {
     getBuses().then((list) => {
       if (cancelled) return;
       setBuses(list);
-      setBusId((list.find((b) => b.id === requestedBus) ?? list[0])?.id ?? '');
+      // Never swap in another bus for the one that was asked for.
+      if (requestedBus) setBusId(list.some((b) => b.id === requestedBus) ? requestedBus : '');
+      else setBusId(list[0]?.id ?? '');
+      setMissing(Boolean(requestedBus) && !list.some((b) => b.id === requestedBus));
     });
     return () => {
       cancelled = true;
@@ -43,7 +47,11 @@ export default function PassengerRating() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!busId || !stars) {
+    if (!busId) {
+      setError('Choose a bus.');
+      return;
+    }
+    if (!stars) {
       setError('Choose a star rating from 1 to 5.');
       return;
     }
@@ -67,13 +75,18 @@ export default function PassengerRating() {
               id="bus"
               className="pform-select"
               value={busId}
-              onChange={(e) => { setBusId(e.target.value); setSaved(false); }}
+              onChange={(e) => { setBusId(e.target.value); setSaved(false); setError(''); }}
             >
+              {!busId && <option value="">Select a bus</option>}
               {buses.map((b) => (
-                <option key={b.id} value={b.id}>{b.name} · {b.route}</option>
+                <option key={b.id} value={b.id}>{b.name} · {b.route} · {b.registration}</option>
               ))}
             </select>
           </div>
+
+          {missing && !busId && (
+            <p className="pform-error" role="alert">That bus is not in service now, so it cannot be rated.</p>
+          )}
 
           <fieldset className="stars">
             <legend>Your rating: {stars} of 5</legend>

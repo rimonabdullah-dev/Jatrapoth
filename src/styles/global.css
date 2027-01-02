@@ -33,3 +33,7 @@ button { cursor: pointer; }
 .input:focus, .select:focus, .textarea:focus, select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(13,64,54,.1); }
 .input-label { color: var(--color-text); font-size: .95rem; font-weight: 650; }
 @media (max-width: 768px) { body { font-size: 15px; } .card--padded { padding: 20px; } }
+
+/* Very long text without spaces wraps instead of widening the page. Table cells are left alone. */
+body { overflow-wrap: break-word; }
+.card :is(p, h2, h3, strong), .card li > span:first-child, .card .admin-muted, .card .owner-muted, .dialog-message { overflow-wrap: anywhere; min-width: 0; }

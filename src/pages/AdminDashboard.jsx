@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Card from '../components/common/Card/Card.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { getAllComplaints } from '../services/complaint.js';
-import { getAllBuses } from '../services/bus.js';
+import { getPendingBuses, getActiveBuses } from '../services/bus.js';
 import { getAllPassengers, getPendingOwners } from '../services/auth.js';
 import { shortDate } from '../utils/format.js';
 import './AdminPages.css';
@@ -16,15 +16,16 @@ export default function AdminDashboard() {
     let cancelled = false;
     Promise.all([
       getAllComplaints(),
-      getAllBuses(),
+      getPendingBuses(),
+      getActiveBuses(),
       getPendingOwners(),
       getAllPassengers(),
-    ]).then(([complaints, buses, owners, passengers]) => {
+    ]).then(([complaints, pendingBuses, activeBuses, owners, passengers]) => {
       if (cancelled) return;
       setStats({
         pendingComplaints: complaints.filter((c) => c.status === 'Pending').length,
-        waitingForApproval: owners.length + buses.filter((b) => b.status === 'Pending').length,
-        activeBuses: buses.filter((b) => b.status === 'Approved').length,
+        waitingForApproval: owners.length + pendingBuses.length,
+        activeBuses: activeBuses.length,
         passengers: passengers.length,
       });
       setLatest(complaints.slice(0, 5));

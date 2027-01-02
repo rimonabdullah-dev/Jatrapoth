@@ -1,16 +1,37 @@
-# React + Vite
+# Jatrapoth
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend of a local bus management system for Dhaka (university ISD project).
+Three panels: Passenger, Bus Owner and Admin.
 
-Currently, two official plugins are available:
+Built with React, Vite, React Router, Lucide icons and plain CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Other commands: `npm run build`, `npm run lint`.
 
-## Expanding the Oxlint configuration
+## Demo accounts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Role | Email | Password |
+|---|---|---|
+| Passenger | passenger@example.com | passenger123 |
+| Bus owner | owner@example.com | owner123 |
+| Admin | admin@example.com | admin123 |
+
+## Important
+
+- There is **no backend or database yet**. All data is sample data held in memory, so every change is lost when the page is reloaded.
+- Login and role checks are for demonstration only and are not secure. A backend must enforce them.
+- Fares and routes are sample values, not official BRTA data.
+
+## Folders
+
+- `src/pages` – one file per screen
+- `src/layouts` – panel layouts
+- `src/components/common` – shared components
+- `src/services` – business logic (to be replaced by API calls later)
+- `src/data` – sample data

@@ -7,7 +7,7 @@ import Button from '../components/common/Button/Button.jsx';
 import ConfirmationDialog from '../components/common/ConfirmationDialog/ConfirmationDialog.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { useAuth } from '../hooks/useAuth.js';
-import { getOwnerBuses, addBus, decommissionBus } from '../services/bus.js';
+import { getOwnerBuses, addBus, decommissionBus, resubmitBus } from '../services/bus.js';
 import { getRouteCodes } from '../services/route.js';
 import './OwnerPages.css';
 
@@ -65,12 +65,18 @@ export default function OwnerBuses() {
     }
   };
 
+  const handleResubmit = async (bus) => {
+    await resubmitBus(user.id, bus.id);
+    setBuses(await getOwnerBuses(user.id));
+    setMessage(`${bus.registration} was sent for approval again.`);
+  };
+
   const handleDecommission = async () => {
-    const bus = toRemove;
+    const bus = { ...toRemove };
     setToRemove(null);
     await decommissionBus(user.id, bus.id);
     setBuses(await getOwnerBuses(user.id));
-    setMessage(`${bus.registration} was decommissioned.`);
+    setMessage(`${bus.registration} was ${bus.status === 'Rejected' ? 'removed' : 'decommissioned'}.`);
   };
 
   if (!buses) return <LoadingIndicator />;
@@ -94,6 +100,12 @@ export default function OwnerBuses() {
               <Button variant="danger" onClick={() => setToRemove(bus)}>Decommission</Button>
             </div>
           )}
+          {bus.status === 'Rejected' && (
+            <div className="owner-bus-side">
+              <Button variant="secondary" onClick={() => handleResubmit(bus)}>Submit again</Button>
+              <Button variant="danger" onClick={() => setToRemove(bus)}>Remove</Button>
+            </div>
+          )}
         </Card>
       ))}
 
@@ -115,9 +127,9 @@ export default function OwnerBuses() {
 
       <ConfirmationDialog
         isOpen={Boolean(toRemove)}
-        title="Decommission bus?"
-        message={`${toRemove?.registration} will be removed from your active buses.`}
-        confirmLabel="Decommission"
+        title={toRemove?.status === 'Rejected' ? 'Remove bus?' : 'Decommission bus?'}
+        message={`${toRemove?.registration} will be removed from your ${toRemove?.status === 'Rejected' ? 'list' : 'active buses'}.`}
+        confirmLabel={toRemove?.status === 'Rejected' ? 'Remove' : 'Decommission'}
         onConfirm={handleDecommission}
         onCancel={() => setToRemove(null)}
       />

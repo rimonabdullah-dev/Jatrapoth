@@ -3,10 +3,8 @@ import Card from '../components/common/Card/Card.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getOwnerDashboard } from '../services/owner.js';
+import { shortDate } from '../utils/format.js';
 import './OwnerPages.css';
-
-const formatDate = (date) =>
-  new Date(`${date}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 export default function OwnerDashboard() {
   const { user } = useAuth();
@@ -45,7 +43,7 @@ export default function OwnerDashboard() {
 
       {data.warnings.map((w) => (
         <Card key={w.id} className="owner-warning">
-          <h2 className="owner-subtitle">Warning from admin · {formatDate(w.date)}</h2>
+          <h2 className="owner-subtitle">Warning from admin · {shortDate(w.date)}</h2>
           <p>{w.message}</p>
         </Card>
       ))}
@@ -57,7 +55,7 @@ export default function OwnerDashboard() {
           {data.notices.map((n) => (
             <li key={n.id} className="owner-notice">
               <span>{n.message}</span>
-              <span className="owner-muted">{formatDate(n.date)}</span>
+              <span className="owner-muted">{shortDate(n.date)}</span>
             </li>
           ))}
         </ul>
