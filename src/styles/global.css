@@ -37,3 +37,9 @@ button { cursor: pointer; }
 /* Very long text without spaces wraps instead of widening the page. Table cells are left alone. */
 body { overflow-wrap: break-word; }
 .card :is(p, h2, h3, strong), .card li > span:first-child, .card .admin-muted, .card .owner-muted, .dialog-message { overflow-wrap: anywhere; min-width: 0; }
+
+/* Phones: a bigger tap area for small text links. The negative margin keeps the layout the same. */
+@media (max-width: 768px) {
+  .auth-links a, .admin-head a, .admin-page > a, .pform-muted a, .track-rate, .fare-report-link { padding-block: 7px; margin-block: -7px; }
+  .admin-link { padding: 9px 6px; margin: -9px -6px; }
+}

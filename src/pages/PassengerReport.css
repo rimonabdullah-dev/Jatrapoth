@@ -23,6 +23,8 @@
  .report-types{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
  .report-types legend{margin-bottom:0}
  .report-type{display:block;margin:0;position:relative}
+ .report-type input{position:absolute;opacity:0;width:1px;height:1px}
+ .report-type input:focus-visible+span{outline:3px solid var(--color-accent);outline-offset:2px}
  .report-type span{display:flex;align-items:center;justify-content:center;min-height:55px;padding:10px;border:1.5px solid #dedbd2;border-radius:16px;background:#fff;font-weight:650;text-align:center}
  .report-type input:checked+span{background:#a93625;border-color:#a93625;color:#fff}
  .report-type-select,.report-wide{display:none}

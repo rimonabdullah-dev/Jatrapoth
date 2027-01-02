@@ -119,10 +119,11 @@ export default function PassengerFareCheck() {
                 <span className="fare-detail-value">৳ {fare.minimum}</span>
               </div>
             </div>
-            {(!user || user.role === 'Passenger') && (
-              <Link to="/passenger/report" className="fare-report-link">Charged more? Report it</Link>
-            )}
           </div>
+        )}
+
+        {resultVisible && !loading && fare && (!user || user.role === 'Passenger') && (
+          <Link to="/passenger/report" className="fare-report-link">Charged more? Report it</Link>
         )}
 
         {resultVisible && !loading && !fare && !sameStop && (
