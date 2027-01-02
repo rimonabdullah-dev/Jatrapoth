@@ -51,6 +51,7 @@ export default function PassengerRoutes() {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     if (route.name.toLowerCase().includes(q)) return true;
+    if (route.title.toLowerCase().includes(q)) return true;
     if (`${route.from} to ${route.to}`.toLowerCase().includes(q)) return true;
     return route.stops.some((stop) => stop.toLowerCase().includes(q));
   });
@@ -94,8 +95,8 @@ export default function PassengerRoutes() {
               <Card key={route.id} className="route-card">
                 <div className="route-card-head">
                   <span className="route-badge">{route.name}</span>
-                  <span className="route-subtitle">{route.from} to {route.to}</span>
-                  <Badge variant="primary">{route.busCount} buses (sample)</Badge>
+                  <span className="route-subtitle">{route.title}</span>
+                  <Badge variant="primary">{route.busCount} {route.busCount === 1 ? 'bus' : 'buses'} (sample)</Badge>
                 </div>
 
                 <ol className="route-stops">

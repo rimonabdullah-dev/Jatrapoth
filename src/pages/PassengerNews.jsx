@@ -11,7 +11,7 @@ export default function PassengerNews() {
 
   useEffect(() => {
     let cancelled = false;
-    getAnnouncements().then((list) => {
+    getAnnouncements('Passengers').then((list) => {
       if (!cancelled) setItems(list);
     });
     return () => {

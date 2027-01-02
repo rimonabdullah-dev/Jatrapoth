@@ -44,6 +44,14 @@ export const rejectBus = async (id) => {
 
 export const getAllBuses = async () => [...buses];
 
+export const countBusesOnRoute = (code) => buses.filter((b) => b.route === code && b.status === 'Approved').length;
+
+export const renameBusRoute = (from, to) => {
+  buses.filter((b) => b.route === from).forEach((b) => {
+    b.route = to;
+  });
+};
+
 // Only the owner's own approved buses can be edited.
 export const getEditableBus = async (ownerId, busId) => {
   const bus = findBus(busId);

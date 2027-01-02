@@ -266,11 +266,11 @@
 
 /* Very small phones: the five-column table becomes stacked rows. */
 @media (max-width: 374px) {
-  .admin-table thead {
+  .admin-table--stack thead {
     display: none;
   }
 
-  .admin-table tr {
+  .admin-table--stack tr {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -279,17 +279,241 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .admin-table tbody tr:last-child {
+  .admin-table--stack tbody tr:last-child {
     border-bottom: 0;
   }
 
-  .admin-table td {
+  .admin-table--stack td {
     border: 0;
     padding: 0;
   }
 
-  .admin-table td:first-child {
+  .admin-table--stack td:first-child {
     width: 100%;
     font-weight: 700;
+  }
+}
+
+/* Users, Routes, Fare rate, Announcements, Reports */
+.admin-page .btn.admin-btn.admin-btn--plain { background: #fff; color: var(--color-text); border-color: var(--color-border); }
+.admin-page a.btn.admin-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+.admin-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+
+.admin-search {
+  width: 364px;
+  max-width: 100%;
+}
+
+.admin-card-table .admin-table-wrap {
+  margin-top: 0;
+}
+
+.admin-table select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px;
+  border: 1.5px solid #dcd8ce;
+  border-radius: 12px;
+  background: #f2f1ee;
+  color: var(--color-text);
+}
+
+.admin-access { font-weight: 700; }
+.admin-access--active { color: var(--color-primary); }
+.admin-access--suspended { color: #7a5500; }
+.admin-access--blocked { color: var(--color-danger); }
+
+.admin-cell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-route-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-route-head .admin-heading {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.admin-route-head .admin-code {
+  white-space: nowrap;
+}
+
+.admin-page .admin-route-head .btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.admin-code {
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+.admin-link {
+  font-weight: 700;
+}
+
+.admin-add-stop {
+  display: block;
+  margin-top: var(--spacing);
+  padding: 10px;
+  text-align: center;
+  font-weight: 700;
+  background: #e8f1ec;
+  border: 2px dashed var(--color-primary);
+  border-radius: 16px;
+}
+
+.admin-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.admin-form .input,
+.admin-form .select,
+.admin-form .textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-page .btn.admin-btn.admin-btn--wide {
+  width: 100%;
+}
+
+.admin-error {
+  color: var(--color-danger);
+  margin: 0;
+}
+
+.admin-rate {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.admin-rate-value {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.admin-rate p {
+  margin: 0;
+}
+
+.admin-sent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-bars {
+  list-style: none;
+  margin: var(--spacing) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-bars li {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-bar {
+  height: 23px;
+  border-radius: 6px;
+  background: var(--color-primary);
+}
+
+.admin-bar--top {
+  background: var(--color-danger);
+}
+
+@media (max-width: 768px) {
+  .admin-two {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+
+  .admin-table select {
+    width: 82px;
+    font-size: 0.7rem;
+    padding: 4px 0;
+  }
+
+  .admin-page .admin-cell-actions .btn.admin-btn {
+    padding: 0.4rem 0.45rem;
+    min-height: 42px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 374px) {
+  /* Break between words only, never inside one. */
+  .admin-table th,
+  .admin-table td {
+    font-size: 0.7rem;
+  }
+
+  .admin-table--stack td:last-child {
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  .admin-route-head {
+    gap: 8px;
+  }
+
+  .admin-page .admin-route-head .btn.admin-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .admin-route-head .admin-heading {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .admin-table--labels td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-muted);
+  }
+
+  .admin-table--labels td:last-child {
+    width: auto;
   }
 }

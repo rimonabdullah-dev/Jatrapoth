@@ -8,10 +8,10 @@ import ConfirmationDialog from '../components/common/ConfirmationDialog/Confirma
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getOwnerBuses, addBus, decommissionBus } from '../services/bus.js';
-import { BUS_ROUTES } from '../data/buses.js';
+import { getRouteCodes } from '../services/route.js';
 import './OwnerPages.css';
 
-const empty = { name: '', registration: '', route: BUS_ROUTES[0] };
+const emptyForm = () => ({ name: '', registration: '', route: getRouteCodes()[0] });
 
 const STATUS_BADGE = {
   Approved: { variant: 'success', label: 'Approved' },
@@ -23,7 +23,7 @@ const STATUS_BADGE = {
 export default function OwnerBuses() {
   const { user } = useAuth();
   const [buses, setBuses] = useState(null);
-  const [values, setValues] = useState(empty);
+  const [values, setValues] = useState(emptyForm);
   const [error, setError] = useState('');
   const { state } = useLocation();
   const [message, setMessage] = useState(state?.message ?? '');
@@ -57,7 +57,7 @@ export default function OwnerBuses() {
     try {
       await addBus(user.id, details);
       setBuses(await getOwnerBuses(user.id));
-      setValues(empty);
+      setValues(emptyForm());
       setError('');
       setMessage('Bus sent for approval.');
     } catch (err) {
@@ -105,7 +105,7 @@ export default function OwnerBuses() {
           <div className="input-group">
             <label htmlFor="bus-route" className="input-label">Route</label>
             <select id="bus-route" className="select" {...field('route')}>
-              {BUS_ROUTES.map((r) => <option key={r} value={r}>{r}</option>)}
+              {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
           {error && <p className="owner-error" role="alert">{error}</p>}

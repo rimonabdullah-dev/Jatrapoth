@@ -6,7 +6,7 @@ import Button from '../components/common/Button/Button.jsx';
 import LoadingIndicator from '../components/common/LoadingIndicator/LoadingIndicator.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getEditableBus, updateBus } from '../services/bus.js';
-import { BUS_ROUTES } from '../data/buses.js';
+import { getRouteCodes } from '../services/route.js';
 import './OwnerPages.css';
 
 export default function OwnerEditBus() {
@@ -71,7 +71,7 @@ export default function OwnerEditBus() {
             <label htmlFor="bus-route" className="input-label">Route</label>
             <select id="bus-route" className="select" {...field('route')}>
               {!values.route && <option value="">No route yet</option>}
-              {BUS_ROUTES.map((r) => <option key={r} value={r}>{r}</option>)}
+              {getRouteCodes().map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
           {error && <p className="owner-error" role="alert">{error}</p>}

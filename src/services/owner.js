@@ -27,7 +27,7 @@ export const getOwnerDashboard = async (ownerId) => {
   if (newest) {
     ownerNotices.push({ id: newest.id, date: newest.when.slice(0, 10), message: `New complaint on ${newest.bus.registration}` });
   }
-  const news = (await getAnnouncements()).find((a) => ['Everyone', 'Owners'].includes(a.audience));
+  const news = (await getAnnouncements('Owners'))[0];
   if (news) ownerNotices.push({ id: news.id, date: news.date, message: `Announcement: ${news.title}` });
 
   return {
@@ -39,10 +39,13 @@ export const getOwnerDashboard = async (ownerId) => {
   };
 };
 
-export const addWarning = async ({ ownerId, message }) => {
+export const getWarnings = async () => [...warnings];
+
+export const addWarning = async ({ ownerId, busId, message }) => {
   warnings.push({
     id: `warn-${Date.now()}`,
     ownerId,
+    busId,
     date: today(),
     message,
   });

@@ -16,7 +16,7 @@ export default function PassengerHome() {
   }, []);
   const [latest, setLatest] = useState(null);
   useEffect(() => {
-    getAnnouncements().then((list) => setLatest(list[0] ?? null));
+    getAnnouncements('Passengers').then((list) => setLatest(list[0] ?? null));
   }, []);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');

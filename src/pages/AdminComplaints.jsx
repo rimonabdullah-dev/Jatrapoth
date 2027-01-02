@@ -49,6 +49,7 @@ export default function AdminComplaints() {
       const when = shortDate(selected.when);
       await addWarning({
         ownerId: selected.bus.ownerId,
+        busId: selected.bus.id,
         message: `${selected.type} complaint on ${selected.bus.registration} (${when}). Please take action.`,
       });
       await markOwnerWarned(selected.id);

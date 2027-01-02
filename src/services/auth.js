@@ -19,6 +19,12 @@ export const login = async ({ identifier, password }) => {
     (u) => (u.email.toLowerCase() === id || u.phone === id) && u.password === password,
   );
   if (!found) throw new Error('Wrong phone/email or password.');
+  if (found.access === 'Suspended') {
+    throw new Error('Your account is suspended. Please contact the admin.');
+  }
+  if (found.access === 'Blocked') {
+    throw new Error('Your account is blocked.');
+  }
   if (found.status === 'Pending') {
     throw new Error('Your owner account is waiting for admin approval.');
   }
@@ -48,6 +54,25 @@ export const rejectOwner = async (id) => {
 };
 
 export const getAllPassengers = async () => users.filter((u) => u.role === 'Passenger');
+
+// Accounts the admin manages. Waiting or rejected owners are handled on the Approvals screen.
+export const getManagedUsers = async () =>
+  users
+    .filter((u) => u.role === 'Passenger' || (u.role === 'Owner' && u.status === 'Approved'))
+    .map(({ id, role, fullName, phone, access = 'Active' }) => ({ id, role, fullName, phone, access }));
+
+export const setUserAccess = async (id, access) => {
+  const found = users.find((u) => u.id === id && u.role !== 'Admin');
+  if (found) found.access = access;
+};
+
+export const setUserRole = async (id, role) => {
+  const found = users.find((u) => u.id === id && u.role !== 'Admin');
+  if (!found || !['Passenger', 'Owner'].includes(role)) return;
+  found.role = role;
+  // The admin made this change, so a new owner needs no further approval.
+  if (role === 'Owner') found.status = 'Approved';
+};
 
 export const updateProfile = async (id, { fullName, phone }) => {
   await delay();

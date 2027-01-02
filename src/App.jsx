@@ -21,6 +21,12 @@ import OwnerRatings from './pages/OwnerRatings.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import AdminApprovals from './pages/AdminApprovals.jsx';
 import AdminComplaints from './pages/AdminComplaints.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
+import AdminRoutes from './pages/AdminRoutes.jsx';
+import AdminEditRoute from './pages/AdminEditRoute.jsx';
+import AdminFareRate from './pages/AdminFareRate.jsx';
+import AdminAnnouncements from './pages/AdminAnnouncements.jsx';
+import AdminReports from './pages/AdminReports.jsx';
 import './styles/global.css';
 
 function App() {
@@ -54,11 +60,14 @@ function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="approvals" element={<AdminApprovals />} />
           <Route path="complaints" element={<AdminComplaints />} />
-          <Route path="users" element={<div className="page-container"><h1>Users (not implemented yet)</h1></div>} />
-          <Route path="routes" element={<div className="page-container"><h1>Admin Routes (not implemented yet)</h1></div>} />
-          <Route path="fare-rate" element={<div className="page-container"><h1>Fare Rate (not implemented yet)</h1></div>} />
-          <Route path="announcements" element={<div className="page-container"><h1>Announcements (not implemented yet)</h1></div>} />
-          <Route path="reports" element={<div className="page-container"><h1>Reports (not implemented yet)</h1></div>} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="routes" element={<AdminRoutes />} />
+          <Route path="routes/new" element={<AdminEditRoute />} />
+          <Route path="routes/:routeId" element={<AdminEditRoute />} />
+          <Route path="fare-rate" element={<AdminFareRate />} />
+          <Route path="announcements" element={<AdminAnnouncements />} />
+          <Route path="reports" element={<AdminReports />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/passenger" replace />} />
       </Routes>
