@@ -1,13 +1,22 @@
-/* The phone design also shows the headline on this screen. */
+/* Phone design: the green header also shows the headline, and ends with a straight edge. */
 @media (max-width: 768px) {
+  .owner-register .auth-intro {
+    padding-bottom: 34px;
+  }
+
   .owner-register .auth-headline {
     display: block;
     margin: 0;
-    font-size: 1.8rem;
+    font-size: 2rem;
+    line-height: 1.15;
   }
 
   .owner-register .auth-tagline {
-    color: var(--color-muted);
     margin: 0;
+  }
+
+  .owner-register .auth-main {
+    margin-top: 0;
+    border-radius: 0;
   }
 }

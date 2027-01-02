@@ -5,6 +5,7 @@ import Card from '../components/common/Card/Card.jsx';
 import Input from '../components/common/Input/Input.jsx';
 import Button from '../components/common/Button/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { RouteDots, RouteMap } from '../components/common/RouteLine/RouteLine.jsx';
 import './Auth.css';
 
 const homeByRole = { Passenger: '/passenger', Owner: '/owner', Admin: '/admin' };
@@ -39,6 +40,8 @@ export default function PassengerLogin() {
     <div className="auth-page">
       <section className="auth-intro">
         <Link to="/passenger" className="auth-brand"><Brand /></Link>
+        <RouteMap className="auth-desktop" />
+        <RouteDots className="auth-phone-line" />
         <p className="auth-headline auth-desktop">A fairer ride starts with knowing the fare.</p>
         <p className="auth-tagline auth-phone">Log in to report a bus and follow your complaint.</p>
       </section>
@@ -56,7 +59,7 @@ export default function PassengerLogin() {
           </form>
 
           <div className="auth-links">
-            <Link to="/passenger/register">Create passenger account</Link>
+            <Link to="/passenger/register" className="auth-outline">Create passenger account</Link>
             <div className="auth-links-row">
               <Link to="/passenger">Continue as guest</Link>
               <Link to="/owner/register">Register as bus owner</Link>

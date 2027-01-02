@@ -2,23 +2,24 @@
 .home-hero { background:var(--color-primary); color:#fff; padding:56px 5vw 64px; border-radius:0 0 34px 34px; }
 .home-hero-content { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(380px, 440px); align-items:center; gap:7vw; }
 .home-hero-title { max-width:560px; font-size:clamp(2.7rem,4vw,3.5rem); line-height:1.12; letter-spacing:-.045em; color:#fff; margin:0 0 20px; font-weight:800; }
-.home-hero-subtitle { max-width:500px; color:rgba(255,255,255,.72); font-size:1.08rem; margin:0; }
-.fare-card { max-width:none; width:100%; margin:0; border:0; border-radius:22px; background:#fff; padding:26px; box-shadow:0 16px 36px rgba(0,0,0,.12); }
-.fare-card-body { display:flex; flex-direction:column; gap:15px; text-align:left; }
-.fare-card-title { display:none; }
+.home-hero-subtitle { max-width:500px; color:rgba(255,255,255,.75); font-size:1.08rem; margin:0; }
+.home-route { max-width:460px; margin-top:28px; }
+.home-phone { display:none; }
+.fare-card { width:100%; display:flex; flex-direction:column; gap:15px; text-align:left; border-radius:22px; background:#fff; color:var(--color-text); padding:26px; box-shadow:0 16px 36px rgba(0,0,0,.12); }
+.fare-card-title { margin:0; font-size:1.2rem; }
+.fare-fields { display:flex; flex-direction:column; gap:15px; }
 .fare-card .input-group { gap:6px; }
 .fare-card .input-label { font-size:.85rem; }
 .fare-card .select { min-height:49px; }
 .fare-card .btn { width:100%; margin-top:2px; }
 .fare-card-note { text-align:left; color:var(--color-danger); margin:0; }
-.home-quick-links { max-width:1200px; margin:38px auto 0; padding:0 5vw; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.quick-link-card { padding:22px; min-height:130px; display:flex; flex-direction:column; align-items:flex-start; text-align:left; border-radius:20px; }
-.quick-link-icon { display:none; }
+.home-quick-links { max-width:1200px; margin:38px auto 0; padding:0 5vw; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+.card.quick-link-card { padding:22px; min-height:130px; display:flex; flex-direction:column; align-items:flex-start; text-align:left; border-radius:20px; color:var(--color-text); }
+.card.quick-link-card:hover { border-color:var(--color-primary); }
 .quick-link-title { font-size:1.1rem; font-weight:750; margin:0 0 5px; }
 .quick-link-desc { font-size:.9rem; color:var(--color-muted); margin:0; }
-.quick-link-card .btn { display:none; }
-.quick-link-card:nth-child(2) { background:#fbeae5; border-color:#fbeae5; color:#923a2d; }
-.quick-link-card:nth-child(2) .quick-link-desc { color:#9b5145; }
+.card.quick-link-card--alert { background:#fbeae5; border-color:#fbeae5; color:#923a2d; }
+.quick-link-card--alert .quick-link-desc { color:#923a2d; }
 .home-cta { max-width:1200px; margin:20px auto 0; padding:0 5vw; text-align:left; background:transparent; }
 .home-cta-card { max-width:none; display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:18px; }
 .home-cta-card > svg { display:none; }
@@ -28,24 +29,38 @@
 .home-cta-links a { display:inline-flex; justify-content:center; min-width:150px; padding:10px 16px; border:1px solid var(--color-border); border-radius:12px; background:#fff; font-weight:650; }
 @media(max-width:768px){
  .page-container{padding-bottom:18px}
- .home-hero{padding:26px 26px 34px; border-radius:0 0 32px 32px; min-height:310px;}
+ /* The phone design has its own header on Home. */
+ .passenger-layout:has(.home-hero) > .navbar{display:none}
+ .home-desktop{display:none}
+ .home-phone{display:block}
+ .home-hero{background:transparent; color:var(--color-text); padding:0; border-radius:0}
  .home-hero-content{display:block}
- .home-hero-title{font-size:2.45rem; line-height:1.12; max-width:390px; margin:28px 0 14px;}
+ .home-intro{background:var(--color-primary); color:#fff; padding:22px 24px 86px; border-radius:0 0 32px 32px;}
+ .home-top{display:flex; align-items:center; justify-content:space-between; min-height:44px; margin-bottom:24px}
+ .home-brand{font-family:var(--font-heading); font-size:1.4rem; font-weight:700}
+ .home-login{color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:10px 20px; font-size:.95rem; font-weight:600}
+ .home-hero-title{font-size:2.15rem; line-height:1.15; max-width:390px; margin:0 0 16px;}
  .home-hero-subtitle{font-size:1rem; line-height:1.55; max-width:390px;}
- .fare-card{position:relative; margin:28px 0 -75px; padding:20px 18px; border-radius:24px; box-shadow:0 12px 26px rgba(31,40,35,.09);}
- .fare-card-body{gap:13px}
- .fare-card-title{display:none}
- .fare-card .select{min-height:48px}
- .fare-card .btn{min-height:58px; font-size:1.05rem; margin-top:5px}
- .home-quick-links{margin:98px 0 0; padding:0 26px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
- .quick-link-card{min-height:100px; padding:17px 15px; border-radius:20px;}
+ .fare-card{position:relative; margin-top:-56px; padding:0 24px; background:transparent; box-shadow:none; border-radius:0; gap:14px}
+ /* From and To sit in one card with a route line beside them. */
+ .fare-fields{position:relative; gap:0; background:#fff; border-radius:24px; padding:16px 18px 16px 52px; box-shadow:0 12px 26px rgba(31,40,35,.12);}
+ .fare-fields::before{content:''; position:absolute; left:26px; top:34px; bottom:34px; border-left:2px dashed var(--color-primary)}
+ .fare-fields .input-group{position:relative; gap:0}
+ .fare-fields .input-group::before{content:''; position:absolute; left:-32px; top:20px; width:14px; height:14px; box-sizing:border-box; border-radius:50%; background:#fff; border:3px solid var(--color-primary)}
+ .fare-fields .input-group + .input-group{border-top:1px solid var(--color-border); margin-top:10px; padding-top:10px}
+ .fare-fields .input-group + .input-group::before{top:30px; background:var(--color-accent); border-color:var(--color-accent)}
+ .fare-fields .input-label{font-weight:500; color:var(--color-muted); margin:0}
+ .fare-fields .select{border:0; padding:0; min-height:34px; background-color:transparent; font-size:1.1rem; font-weight:650}
+ .fare-card .btn{min-height:58px; font-size:1.05rem; margin-top:0}
+ .home-quick-links{margin:14px 0 0; padding:0 24px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+ .card.quick-link-card{min-height:92px; padding:16px 15px; border-radius:20px;}
+ .card.quick-link-card--alert{order:1; grid-column:1/-1; min-height:0}
  .quick-link-title{font-size:1rem;}
- .quick-link-desc{font-size:.82rem; line-height:1.4;}
- .home-quick-links .quick-link-card:nth-child(3){grid-column:1/-1; min-height:86px;}
- .home-cta{margin:14px 0 0; padding:0 26px;}
- .home-cta-card{display:block; padding:0; border:0; box-shadow:none; background:transparent;}
+ .quick-link-desc{font-size:.85rem; line-height:1.4;}
+ .home-cta{margin:14px 0 0; padding:0 24px;}
+ .card.home-cta-card{display:block; padding:0; border:0; box-shadow:none; background:transparent;}
  .home-cta-card h3{display:none}
  .home-cta-card > div > p:not(.home-cta-links){display:none}
- .home-cta-links{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0!important;}
+ .home-cta-links{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin:0!important;}
  .home-cta-links a{min-width:0; padding:13px 8px; font-size:.9rem;}
 }

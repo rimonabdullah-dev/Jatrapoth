@@ -1,0 +1,60 @@
+.route-dots {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.route-dots::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.route-dots span {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.route-dots .route-dots-start {
+  background: var(--color-accent);
+}
+
+.route-dots .route-dots-stop {
+  width: 8px;
+  height: 8px;
+  background: #dfe7e3;
+}
+
+.route-dots .route-dots-end {
+  background: #d2452f;
+}
+
+.route-map {
+  width: 100%;
+  max-width: 420px;
+  overflow: visible;
+}
+
+.route-map path {
+  fill: none;
+  stroke: #6f9289;
+  stroke-width: 3;
+}
+
+.route-map circle {
+  fill: #fff;
+}
+
+.route-map .route-map-start {
+  fill: var(--color-accent);
+}
+
+.route-map .route-map-end {
+  fill: #d2452f;
+}
